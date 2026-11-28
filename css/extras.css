@@ -1,5 +1,11 @@
 /* Additions to style.css. Loaded afterwards, overrides previous styles. */
 
+/* Prevent horizontal overflow across all devices */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 /* ===== Logo position in hero ===== */
 .hero { justify-content: flex-start; padding-top: 1.75rem; overflow-x: clip; }
 
@@ -41,18 +47,24 @@ main h2:not(.sr-only) {
 @keyframes title-shine { 0%, 62% { background-position: 0% 0; } 100% { background-position: 100% 0; } }
 @keyframes title-sweep { from { background-position: 0% 0; } to { background-position: 100% 0; } }
 
-/* ===== Hero CTA button: glowing gold with light sweep ===== */
-.hero .btn-shine {
-  position: relative; overflow: hidden;
+/* ===== CTA Buttons: glowing gold with contained light sweep ===== */
+.btn-shine {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
   background: linear-gradient(180deg, #ffe596 0%, #f6c744 52%, #dba21b 100%);
   color: #1c1405;
   box-shadow: 0 0 22px rgba(246, 199, 68, .45), 0 4px 14px rgba(0, 0, 0, .4);
 }
 .btn-shine::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, .8) 50%, transparent 68%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, .85) 50%, transparent 68%);
   transform: translateX(120%);
   animation: btn-shine 7s ease-in-out -1s infinite;
+  z-index: 1;
 }
 .btn-shine.sweep::after { animation: btn-sweep 1.2s ease-in-out 1; }
 @keyframes btn-shine { 0%, 62% { transform: translateX(120%); } 100% { transform: translateX(-120%); } }
@@ -232,93 +244,128 @@ main h2:not(.sr-only) {
   scroll-margin-top: 4.5rem;
 }
 
-/* ===== Section: Announcements (Dynamic Banner / Poster) ===== */
+/* ===== Section: Announcements (Luxury Editorial Presentation) ===== */
 .announcement-section {
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  overflow: hidden;
 }
 .announcement-section.is-hidden {
   display: none !important;
 }
 .announcement-card {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  padding: 1.5rem;
-  border-radius: 18px;
-  border: 1.5px solid rgba(243, 195, 76, .6);
-  background: linear-gradient(135deg, rgba(243, 195, 76, .1), rgba(15, 14, 12, .92) 55%);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .55), 0 0 20px rgba(243, 195, 76, .15);
+  padding: 1.5rem 1.25rem;
+  border-radius: 20px;
+  border: 1.5px solid rgba(243, 195, 76, .55);
+  background: linear-gradient(145deg, rgba(32, 26, 16, 0.85) 0%, rgba(14, 13, 11, 0.95) 55%, rgba(18, 16, 13, 0.9) 100%);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(243, 195, 76, 0.14), inset 0 1px 1px rgba(255, 235, 170, 0.15);
   box-sizing: border-box;
   align-items: center;
+  overflow: hidden;
 }
 @media (min-width: 48rem) {
   .announcement-card {
-    grid-template-columns: 240px 1fr;
+    grid-template-columns: 240px minmax(0, 1fr);
     gap: 2rem;
     padding: 2rem;
   }
 }
 @media (min-width: 64rem) {
   .announcement-card {
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: 2.5rem;
-    padding: 2.25rem;
+    padding: 2.25rem 2.5rem;
   }
 }
 .announcement-poster-wrap {
   width: 100%;
   max-width: 280px;
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(243, 195, 76, .45);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .6);
+  border: 1.5px solid rgba(243, 195, 76, .5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .75), 0 0 14px rgba(243, 195, 76, .2);
   background: #0a0a0b;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 .announcement-poster {
   width: 100%;
-  height: auto;
-  max-height: 380px;
+  height: 100%;
   object-fit: cover;
   display: block;
 }
 .announcement-content {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 .announcement-badge-row {
   display: flex;
   align-items: center;
   gap: .85rem;
   flex-wrap: wrap;
-  margin-bottom: .85rem;
+  margin-bottom: .75rem;
 }
 .announcement-badge {
-  display: inline-block;
-  padding: .3rem .85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .95rem;
   border-radius: 999px;
-  border: 1px solid #f3c34c;
-  background: rgba(243, 195, 76, .15);
-  color: #f3c34c;
+  border: 1px solid rgba(243, 195, 76, .75);
+  background: linear-gradient(135deg, rgba(243, 195, 76, .2), rgba(243, 195, 76, .05));
+  color: #f6cf5d;
   font-size: .8rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(243, 195, 76, .2);
+}
+.announcement-badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f6cf5d;
+  box-shadow: 0 0 8px #ffe596;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.75); }
 }
 .announcement-date {
   color: #ffffff;
-  font-size: .94rem;
+  font-size: .95rem;
   font-weight: 600;
   letter-spacing: .03em;
 }
 .announcement-title {
-  color: #f3c34c !important;
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   font-weight: 800;
   line-height: 1.25;
   margin: 0 0 .85rem;
   width: fit-content;
+  max-width: 100%;
+  word-break: break-word;
+  background-image: linear-gradient(100deg, #e9b53a 0%, #f6cf5d 38%, #fff7da 50%, #f6cf5d 62%, #e9b53a 100%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: title-shine 7s ease-in-out -1.5s infinite;
 }
 @media (min-width: 48rem) {
   .announcement-title {
@@ -328,8 +375,22 @@ main h2:not(.sr-only) {
 .announcement-text {
   color: #d6d2c8;
   font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 1.4rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  max-width: 44rem;
+}
+.announcement-text p {
+  color: inherit;
+  margin: 0 0 .65rem;
+}
+.announcement-links {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+}
+.announcement-links .btn {
+  margin: 0;
 }
 .announcement-text p {
   color: inherit;

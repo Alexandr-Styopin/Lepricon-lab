@@ -191,7 +191,7 @@
     if (document.getElementById('adminPreviewBanner')) return;
     const banner = document.createElement('div');
     banner.id = 'adminPreviewBanner';
-    banner.style.cssText = 'position:fixed;bottom:1rem;right:1rem;z-index:99999;background:rgba(20,18,14,0.95);border:1.5px solid #f3c34c;color:#fff;padding:.65rem 1rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.7);display:flex;align-items:center;gap:.85rem;font-size:.85rem;font-family:sans-serif;';
+    banner.style.cssText = 'position:fixed;bottom:1rem;right:1rem;z-index:99999;background:rgba(20,18,14,0.95);border:1.5px solid #f3c34c;color:#fff;padding:.65rem 1rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.7);display:flex;align-items:center;gap:.85rem;font-size:.85rem;font-family:sans-serif;max-width:calc(100vw - 2rem);box-sizing:border-box;flex-wrap:wrap;';
     banner.innerHTML = `
       <span style="color:#f3c34c;font-weight:700;">★ Admin Preview Active</span>
       <a href="admin.html" style="color:#f3c34c;text-decoration:underline;font-weight:600;">Edit in Admin</a>
