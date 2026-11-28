@@ -749,31 +749,32 @@ details[open] > summary.btn-more::after {
 .founder-social {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  padding: .35rem .85rem;
-  border-radius: 999px;
-  border: 1px solid rgba(243, 195, 76, .5);
-  background: rgba(10, 10, 11, .55);
+  justify-content: center;
+  padding: .2rem;
+  border: none;
+  background: transparent;
   color: #f3c34c;
-  font-size: .84rem;
-  font-weight: 600;
-  letter-spacing: .04em;
   text-decoration: none;
-  transition: all .2s ease;
+  transition: transform .2s ease, filter .2s ease, color .2s ease;
 }
 .founder-social .ico {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 1.65rem;
+  height: 1.65rem;
   stroke: #f3c34c;
   fill: none;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
+  transition: stroke .2s ease, filter .2s ease, transform .2s ease;
 }
 .founder-social:hover {
-  background: rgba(243, 195, 76, .15);
-  border-color: #f3c34c;
-  color: #ffffff;
-  box-shadow: 0 0 12px rgba(243, 195, 76, .35);
-  transform: translateY(-1px);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: translateY(-2px) scale(1.08);
+}
+.founder-social:hover .ico {
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 10px rgba(243, 195, 76, .8));
 }
 
 .founder-expandables {
@@ -870,10 +871,74 @@ details[open] > summary.btn-more::after {
   margin-top: 1.6rem;
   width: 100%;
 }
+
+/* Community Carousel Controls (Mobile Only) */
+.community-nav {
+  display: none;
+}
+.community-dots {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .community-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .75rem;
+    margin: 1.2rem auto .8rem;
+  }
+  .community-carousel {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    border-radius: 14px;
+  }
+  .community-slider {
+    display: flex !important;
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+    width: 100%;
+    margin-top: 0;
+  }
+  .community-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    padding: .25rem;
+  }
+  .community-slide .artist-card {
+    width: 100%;
+    max-width: 22rem;
+  }
+  .community-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+}
+
 @media (min-width: 48rem) {
+  .community-nav,
+  .community-dots {
+    display: none !important;
+  }
+  .community-carousel {
+    overflow: visible;
+    width: 100%;
+  }
   .artists {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 1.25rem;
+    margin-top: 1.6rem;
+    width: 100%;
+    transform: none !important;
   }
 }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
