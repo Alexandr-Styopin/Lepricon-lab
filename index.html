@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/extras.css?v=21">
+<link rel="stylesheet" href="css/extras.css?v=22">
 </head>
 <body>
 
@@ -330,7 +330,7 @@
       <button type="button" class="carousel-btn" id="prevCommunity" aria-label="Previous artist" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
-      <span class="carousel-counter" id="communityCounter" aria-live="polite">1 / 9</span>
+      <span class="carousel-counter" id="communityCounter" aria-live="polite">1 / 5</span>
       <button type="button" class="carousel-btn" id="nextCommunity" aria-label="Next artist">
         <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
@@ -627,7 +627,7 @@
     });
   })();
 
-  // Artist Community Carousel for Mobile (1 card per slide on mobile, 3x3 grid on desktop/tablet)
+  // Artist Community Carousel for Mobile (2 cards per slide on mobile, 3x3 grid on desktop/tablet)
   (function initCommunityCarousel() {
     const slider = document.getElementById('communitySlider');
     const prevBtn = document.getElementById('prevCommunity');
@@ -638,7 +638,8 @@
 
     const cards = Array.from(slider.querySelectorAll('.artist-card'));
     let currentSlide = 0;
-    let totalSlides = cards.length;
+    const perPage = 2;
+    let totalSlides = Math.ceil(cards.length / perPage);
     let isMobile = false;
 
     function renderDots() {
@@ -649,7 +650,7 @@
         btn.type = 'button';
         btn.className = 'carousel-dot' + (i === currentSlide ? ' active' : '');
         btn.setAttribute('data-slide-to', i);
-        btn.setAttribute('aria-label', `Artist ${i + 1}`);
+        btn.setAttribute('aria-label', `Artists page ${i + 1}`);
         if (i === currentSlide) btn.setAttribute('aria-current', 'true');
         btn.addEventListener('click', () => goToSlide(i));
         dotsContainer.appendChild(btn);
@@ -680,15 +681,19 @@
       slider.style.transform = '';
 
       if (isMobile) {
-        totalSlides = cards.length;
+        totalSlides = Math.ceil(cards.length / perPage);
         if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
-        cards.forEach((card, i) => {
+        for (let i = 0; i < totalSlides; i++) {
           const slide = document.createElement('div');
           slide.className = 'community-slide';
           slide.setAttribute('data-slide', i + 1);
-          slide.appendChild(card);
+          const slice = cards.slice(i * perPage, (i + 1) * perPage);
+          if (slice.length === 1) {
+            slide.classList.add('community-slide--single');
+          }
+          slice.forEach(card => slide.appendChild(card));
           slider.appendChild(slide);
-        });
+        }
         renderDots();
         goToSlide(currentSlide);
       } else {
@@ -716,7 +721,16 @@
     let resizeTimer;
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(checkLayout, 100);
+      resizeTimer = setTimeout(() => {
+        const mobile = window.innerWidth < 768;
+        if (mobile !== isMobile) {
+          checkLayout();
+        } else if (isMobile) {
+          slider.style.transition = 'none';
+          slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+          setTimeout(() => { slider.style.transition = ''; }, 50);
+        }
+      }, 100);
     });
 
     checkLayout();

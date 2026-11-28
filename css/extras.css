@@ -892,26 +892,71 @@ details[open] > summary.btn-more::after {
     position: relative;
     overflow: hidden;
     width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
     border-radius: 14px;
   }
   .community-slider {
     display: flex !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
     transition: transform .45s cubic-bezier(.22, 1, .36, 1);
     will-change: transform;
     width: 100%;
-    margin-top: 0;
   }
   .community-slide {
     flex: 0 0 100%;
     min-width: 100%;
+    max-width: 100%;
     box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    padding: .25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    padding: .2rem 0;
+    align-items: stretch;
+  }
+  .community-slide--single {
+    display: flex !important;
+    justify-content: center !important;
+  }
+  .community-slide--single .artist-card {
+    width: calc(50% - 0.325rem);
+    max-width: 13rem;
   }
   .community-slide .artist-card {
     width: 100%;
-    max-width: 22rem;
+    max-width: 100%;
+    padding: 1.1rem .65rem .95rem;
+    border-radius: 12px;
+  }
+  .community-slide .artist-card__avatar-wrap {
+    width: 4.2rem;
+    height: 4.2rem;
+    margin-bottom: .65rem;
+  }
+  .community-slide .artist-card__name {
+    font-size: .84rem;
+    letter-spacing: .03em;
+    min-height: 2.3rem;
+    line-height: 1.2;
+  }
+  .community-slide .artist-card__socials {
+    padding-top: .6rem;
+    min-height: 2rem;
+  }
+  .community-slide .artist-card__status {
+    padding-top: .6rem;
+    font-size: .75rem;
+    min-height: 2rem;
+  }
+  .community-slide .social {
+    width: 1.95rem;
+    height: 1.95rem;
+  }
+  .community-slide .social .ico {
+    width: 1.05rem;
+    height: 1.05rem;
   }
   .community-dots {
     display: flex;
