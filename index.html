@@ -59,6 +59,29 @@
     </div>
   </section>
 
+  <!-- Announcements Section (Configurable via Admin Portal) -->
+  <section id="announcements" class="panel panel--wide announcement-section" aria-label="Upcoming Announcements">
+    <div class="announcement-card" id="announcementCard">
+      <div class="announcement-poster-wrap">
+        <img class="announcement-poster" id="announcementPoster" src="images/announcement-sample.svg" width="800" height="1000" alt="Event Poster" loading="lazy">
+      </div>
+      <div class="announcement-content">
+        <div class="announcement-badge-row">
+          <span class="announcement-badge" id="announcementBadge">Upcoming Event</span>
+          <span class="announcement-date" id="announcementDate">Saturday, 14 March 2027 · Limerick</span>
+        </div>
+        <h2 class="announcement-title" id="announcementTitle">St. Patrick’s Electronic Night 2027</h2>
+        <div class="announcement-text" id="announcementText">
+          <p>Join us for an immersive night of hypnotic electronic beats, bespoke lighting installations, and top-tier sound in the heart of Limerick. Featuring DJ Rabbit and guest artists from our community.</p>
+        </div>
+        <div class="announcement-links" id="announcementLinks">
+          <a class="btn btn-shine" href="https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20St.%20Patrick's%20Electronic%20Night." target="_blank" rel="noopener">Get Tickets / RSVP</a>
+          <a class="btn btn-outline" href="#contact">Discuss Sponsorship</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="experience" class="panel panel--wide">
     <h2>Experience behind the events</h2>
     <div class="metrics">
@@ -462,6 +485,10 @@
       </div>
     </section>
   </div>
+
+  <footer class="site-footer">
+    <p>© 2027 Leprechaun Lab · Events &amp; Production in Ireland · <a href="admin.html" class="admin-portal-link">Admin Portal</a></p>
+  </footer>
 </main>
 
 <script>
@@ -518,7 +545,7 @@
     const dotsContainer = document.getElementById('projectsDots');
     if (!slider || !prevBtn || !nextBtn) return;
 
-    const cards = Array.from(slider.querySelectorAll('.project-card'));
+    let cards = Array.from(slider.querySelectorAll('.project-card'));
     let totalSlides = 2;
     let currentSlide = 0;
     let currentMode = '';
@@ -617,6 +644,12 @@
     // Initial responsive setup
     buildSlides();
 
+    window._updateProjectsCards = function(newCards) {
+      cards = newCards;
+      currentSlide = 0;
+      buildSlides();
+    };
+
     document.querySelectorAll('.project-card__details').forEach(details => {
       const textSpan = details.querySelector('.btn-more__text');
       if (textSpan) {
@@ -636,7 +669,7 @@
     const dotsContainer = document.getElementById('communityDots');
     if (!slider || !prevBtn || !nextBtn) return;
 
-    const cards = Array.from(slider.querySelectorAll('.artist-card'));
+    let cards = Array.from(slider.querySelectorAll('.artist-card'));
     let currentSlide = 0;
     const perPage = 2;
     let totalSlides = Math.ceil(cards.length / perPage);
@@ -734,7 +767,15 @@
     });
 
     checkLayout();
+
+    window._updateCommunityCards = function(newCards) {
+      cards = newCards;
+      currentSlide = 0;
+      isMobile = !isMobile; // force rebuild
+      checkLayout();
+    };
   })();
 </script>
+<script src="js/site-data.js?v=1"></script>
 </body>
 </html>

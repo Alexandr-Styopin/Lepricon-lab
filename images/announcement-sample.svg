@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2a2210"/>
+      <stop offset="55%" stop-color="#121110"/>
+      <stop offset="100%" stop-color="#0a0a0b"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#f6cf5d" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#e9b53a" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#e9b53a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldText" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe596"/>
+      <stop offset="45%" stop-color="#f6c744"/>
+      <stop offset="100%" stop-color="#d99f1a"/>
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6cf5d"/>
+      <stop offset="50%" stop-color="#84651e"/>
+      <stop offset="100%" stop-color="#f6cf5d"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bgGlow)" />
+  <circle cx="400" cy="380" r="320" fill="url(#goldGlow)" />
+
+  <!-- Outer Elegant Frame -->
+  <rect x="24" y="24" width="752" height="952" rx="16" fill="none" stroke="url(#goldBorder)" stroke-width="2" opacity="0.65" />
+  <rect x="36" y="36" width="728" height="928" rx="12" fill="none" stroke="#f3c34c" stroke-width="1" stroke-dasharray="6,6" opacity="0.35" />
+
+  <!-- Top Badge -->
+  <g transform="translate(400, 110)">
+    <rect x="-140" y="-22" width="280" height="44" rx="22" fill="#181510" stroke="#f3c34c" stroke-width="1.5" />
+    <text text-anchor="middle" y="7" fill="#f3c34c" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="3">LEPRECHAUN LAB</text>
+  </g>
+
+  <!-- Central Visual Symbol (Geometric Sacred Knot / Synth Soundwave) -->
+  <g transform="translate(400, 360)">
+    <!-- Rotating circles & sacred geometry -->
+    <circle cx="0" cy="0" r="140" fill="none" stroke="#f3c34c" stroke-width="1.5" opacity="0.4" />
+    <circle cx="0" cy="0" r="170" fill="none" stroke="#f3c34c" stroke-width="1" stroke-dasharray="8,6" opacity="0.5" />
+    <circle cx="0" cy="0" r="105" fill="#100f0d" stroke="url(#goldText)" stroke-width="2" />
+    <circle cx="0" cy="0" r="70" fill="#1a160e" stroke="#f6cf5d" stroke-width="1.5" opacity="0.7" />
+
+    <!-- Waveform / Sound Pulses -->
+    <path d="M -90 0 L -60 -35 L -30 25 L 0 -50 L 30 30 L 60 -25 L 90 0" fill="none" stroke="url(#goldText)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="9" fill="#ffe596" />
+    
+    <!-- Decorative Accents -->
+    <polygon points="0,-185 8,-170 -8,-170" fill="#f3c34c" />
+    <polygon points="0,185 8,170 -8,170" fill="#f3c34c" />
+    <polygon points="-185,0 -170,8 -170,-8" fill="#f3c34c" />
+    <polygon points="185,0 170,8 170,-8" fill="#f3c34c" />
+  </g>
+
+  <!-- Main Title -->
+  <text x="400" y="600" text-anchor="middle" fill="url(#goldText)" font-family="system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" letter-spacing="2">ST. PATRICK’S</text>
+  <text x="400" y="655" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="4">ELECTRONIC NIGHT</text>
+
+  <!-- Subtitle & Vibe -->
+  <text x="400" y="705" text-anchor="middle" fill="#cfcac0" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" letter-spacing="1">Bespoke Sound · Immersive Lighting · DJ Sets</text>
+
+  <!-- Divider Line -->
+  <line x1="260" y1="740" x2="540" y2="740" stroke="#f3c34c" stroke-width="1.5" opacity="0.5" />
+
+  <!-- Date & Venue -->
+  <g transform="translate(400, 790)">
+    <text text-anchor="middle" fill="#f3c34c" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="2">SATURDAY · 14 MARCH 2027</text>
+    <text text-anchor="middle" y="32" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="600" letter-spacing="1.5">LIMERICK, IRELAND</text>
+  </g>
+
+  <!-- Footer Tag -->
+  <g transform="translate(400, 905)">
+    <rect x="-170" y="-20" width="340" height="40" rx="8" fill="#241e13" stroke="#f3c34c" stroke-width="1" opacity="0.9"/>
+    <text text-anchor="middle" y="6" fill="#ffe596" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="2">FULL LINEUP &amp; TICKETS ONLINE</text>
+  </g>
+</svg>

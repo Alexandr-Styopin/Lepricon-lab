@@ -228,8 +228,143 @@ main h2:not(.sr-only) {
 }
 
 .anchor { display: block; height: 0; scroll-margin-top: 4.5rem; }
-#brands, #artists-venues, #private-clients, #setup, #parties, #projects, #collab, #dj, #community, #contact {
+#brands, #artists-venues, #private-clients, #setup, #announcements, #parties, #projects, #collab, #dj, #community, #contact {
   scroll-margin-top: 4.5rem;
+}
+
+/* ===== Section: Announcements (Dynamic Banner / Poster) ===== */
+.announcement-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.announcement-section.is-hidden {
+  display: none !important;
+}
+.announcement-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  border: 1.5px solid rgba(243, 195, 76, .6);
+  background: linear-gradient(135deg, rgba(243, 195, 76, .1), rgba(15, 14, 12, .92) 55%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .55), 0 0 20px rgba(243, 195, 76, .15);
+  box-sizing: border-box;
+  align-items: center;
+}
+@media (min-width: 48rem) {
+  .announcement-card {
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .announcement-card {
+    grid-template-columns: 280px 1fr;
+    gap: 2.5rem;
+    padding: 2.25rem;
+  }
+}
+.announcement-poster-wrap {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(243, 195, 76, .45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .6);
+  background: #0a0a0b;
+}
+.announcement-poster {
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+}
+.announcement-content {
+  display: flex;
+  flex-direction: column;
+}
+.announcement-badge-row {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+  margin-bottom: .85rem;
+}
+.announcement-badge {
+  display: inline-block;
+  padding: .3rem .85rem;
+  border-radius: 999px;
+  border: 1px solid #f3c34c;
+  background: rgba(243, 195, 76, .15);
+  color: #f3c34c;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.announcement-date {
+  color: #ffffff;
+  font-size: .94rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.announcement-title {
+  color: #f3c34c !important;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 0 0 .85rem;
+  width: fit-content;
+}
+@media (min-width: 48rem) {
+  .announcement-title {
+    font-size: 1.95rem;
+  }
+}
+.announcement-text {
+  color: #d6d2c8;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.4rem;
+}
+.announcement-text p {
+  color: inherit;
+  margin: 0 0 .65rem;
+}
+.announcement-links {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+}
+
+/* Site Footer */
+.site-footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem 2rem;
+  color: #7a766e;
+  font-size: .85rem;
+  border-top: 1px solid rgba(243, 195, 76, .15);
+  margin-top: 3rem;
+}
+.site-footer p {
+  margin: 0;
+  color: inherit;
+}
+.admin-portal-link {
+  color: #f3c34c;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  transition: color .2s;
+  opacity: .85;
+}
+.admin-portal-link:hover {
+  color: #ffffff;
+  opacity: 1;
 }
 
 /* ===== Section 2: Scale & Experience Cards ===== */

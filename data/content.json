@@ -1,0 +1,267 @@
+{
+  "announcement": {
+    "enabled": true,
+    "badge": "Upcoming Event",
+    "title": "St. Patrick’s Electronic Night 2027",
+    "date": "Saturday, 14 March 2027 · Limerick, Ireland",
+    "text": "Join us for an immersive night of hypnotic electronic beats, bespoke lighting installations, and top-tier sound in the heart of Limerick. Featuring DJ Rabbit and guest artists from our community.",
+    "posterUrl": "images/announcement-sample.svg",
+    "links": [
+      {
+        "label": "Get Tickets / RSVP",
+        "url": "https://wa.me/353899752408?text=Hi!%20I'd%20like%20to%20reserve%20tickets%20for%20St.%20Patrick's%20Electronic%20Night.",
+        "primary": true
+      },
+      {
+        "label": "Discuss Sponsorship",
+        "url": "#contact",
+        "primary": false
+      }
+    ]
+  },
+  "sections": {
+    "hero": {
+      "positioning": "Events & Production in Ireland",
+      "subtext": "Our own music events, DJ sets, sound and light.",
+      "ctaPrimary": "Get in touch",
+      "ctaSecondary": "Explore partnerships"
+    },
+    "experience": {
+      "title": "Experience behind the events",
+      "metrics": [
+        {
+          "value": "20+",
+          "label": "years in music, events & AV",
+          "desc": "Our founder’s professional experience, since 2003."
+        },
+        {
+          "value": "1,000+",
+          "label": "guests at past events",
+          "desc": "Audiences at large events our founder has organised in the past."
+        },
+        {
+          "value": "International",
+          "label": "brand events",
+          "desc": "Sound engineering and lighting operation at Cirque du Soleil and BNP Paribas Russia corporate events."
+        }
+      ]
+    },
+    "approach": {
+      "title": "Production & Creative Approach",
+      "points": [
+        {
+          "title": "Creative Space",
+          "desc": "We create environments where music, light and technology come together."
+        },
+        {
+          "title": "From idea to event",
+          "desc": "A full creative and technical journey, from concept and design to flawless execution."
+        },
+        {
+          "title": "Full-cycle production",
+          "desc": "Sound, lighting, visuals and technical support in one place."
+        }
+      ]
+    },
+    "parties": {
+      "title": "Our Parties in Ireland",
+      "lead": "Music-led nights built around great sound, light and atmosphere.",
+      "cols": [
+        {
+          "title": "The concept",
+          "desc": "Our parties put the music and the room first. We pair a carefully chosen DJ line-up with professional sound and lighting, so the night feels like an experience, not just a playlist."
+        },
+        {
+          "title": "Who it’s for",
+          "desc": "We design our parties for people who come for the music: dance-floor regulars, music lovers and friends looking for a night out with a bit more character. Brands that want to meet this crowd are welcome to talk to us."
+        },
+        {
+          "title": "The atmosphere",
+          "desc": "Clear, powerful sound, lighting that follows the music and a room that feels immersive. People come to dance, discover new music and share a night that feels special."
+        }
+      ],
+      "btnText": "Discuss sponsorship",
+      "btnUrl": "#brands"
+    },
+    "collab": {
+      "title": "Collaborate with us",
+      "lead": "Three ways to work with Leprechaun Lab",
+      "cards": [
+        {
+          "id": "brands",
+          "title": "For Brands & Sponsors",
+          "text": "Want to meet an audience that cares about music, sound and atmosphere? Let’s talk about the possibilities:",
+          "items": [
+            "Sponsoring a party",
+            "Integrating your brand into an event",
+            "Creating a joint event"
+          ],
+          "footer": "Every collaboration is shaped around your goals and budget."
+        },
+        {
+          "id": "artists-venues",
+          "title": "For Artists & Venues",
+          "text": "DJs, live acts and venues, let’s build something together:",
+          "items": [
+            "Guest sets",
+            "Joint club nights",
+            "Showcases",
+            "Ongoing collaboration with venues"
+          ],
+          "footer": "Tell us about yourself, share a link to your music or venue, and describe your idea."
+        },
+        {
+          "id": "private-clients",
+          "title": "For Private & Corporate Clients",
+          "text": "From private celebrations and corporate functions to bespoke event projects, we bring together creative concepts, music, sound, lighting and professional production tailored to your needs.",
+          "items": [],
+          "footer": "Let's discuss your vision and bring your event to life."
+        }
+      ]
+    },
+    "dj": {
+      "name": "DJ Rabbit",
+      "role": "Founder · Art Director · Headliner",
+      "instagram": "https://www.instagram.com/dj_rabbit/",
+      "bio": [
+        "With over 20 years of experience behind the decks and in event production, DJ Rabbit sets the musical direction of Leprechaun Lab. From underground techno to corporate and private events, every open-format set is built around the audience, and his production background means music, sound and light are planned together.",
+        "Based in Ireland, available nationwide for clubs, corporate parties, private celebrations and special events."
+      ],
+      "setupText": "We bring our own professional sound and lighting. When our standard setup suits your venue, the same team that plays the music also looks after how the room sounds and feels, so there are fewer separate suppliers to hire and coordinate. Our current setup is designed for indoor events of up to 100 guests, and can be combined with a DJ set for any style of music, from jazz to modern dance.",
+      "setupSpecs": [
+        "Sound: Electro-Voice ETX professional sound system",
+        "DJ controller: Roland DJ-707M",
+        "Microphone: Shure",
+        "Lighting: Two Stairville Moving Head Spot 250s, UV lamp, strobe and LED wash lighting"
+      ],
+      "setupNote": "Available as a complete DJ, sound and lighting package for corporate events, bars, clubs and private parties, including Christmas and New Year celebrations."
+    },
+    "contact": {
+      "title": "Contact",
+      "lead": "Let’s Create Something Memorable",
+      "subtext": "Tell us the date, venue or city, roughly how many guests you expect and your idea for the event.",
+      "phone": "+353 89 975 2408",
+      "phoneUrl": "tel:+353899752408",
+      "email": "leprechaunlabie@gmail.com",
+      "emailSubject": "Event enquiry",
+      "instagramLabel": "Instagram (DJ Rabbit)",
+      "instagramUrl": "https://www.instagram.com/dj_rabbit/",
+      "location": "Adare, Limerick, Ireland · (Available nationwide)"
+    }
+  },
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Electronic Music Festivals",
+      "tag": "Shamanin Dram & Tunguska Meteorite · Sea of Azov & Crimea, Ukraine",
+      "description": "Two independently organised open-air electronic music festivals. Shamanin Dram took place on the Sea of Azov coast, bringing together underground electronic artists, live performers and festival audiences.",
+      "role": "Founder’s role: event production, technical coordination and live DJ sets."
+    },
+    {
+      "id": "proj-2",
+      "title": "Cirque du Soleil",
+      "tag": "Corporate Christmas event · Winzavod Center for Contemporary Art, Moscow",
+      "description": "A high-profile corporate celebration featuring theatrical performances and immersive staging at the Winzavod contemporary art center.",
+      "role": "Founder’s role: sound engineering and lighting operation."
+    },
+    {
+      "id": "proj-3",
+      "title": "BNP Paribas Russia",
+      "tag": "Corporate gala event · Rai Nightclub, Moscow",
+      "description": "Large-scale corporate celebration for international banking group BNP Paribas, hosted at one of Moscow’s flagship nightlife venues.",
+      "role": "Founder’s role: sound engineering and lighting operation."
+    },
+    {
+      "id": "proj-4",
+      "title": "St. Valentine’s Night",
+      "tag": "Commercial dance music events · Melitopol, Ukraine",
+      "description": "Two independently organised commercial music events staged at Melitopol Restaurant and Maska Café-Bar, each drawing over 1,000 guests.",
+      "role": "Founder’s role: event organisation, production coordination and live DJ performance."
+    },
+    {
+      "id": "proj-5",
+      "title": "Gorbushka Concert Venue",
+      "tag": "Concert hall technical modernisation · Moscow",
+      "description": "Reconstruction and technical modernisation of the legendary concert hall, configuring professional concert sound reinforcement and dynamic stage lighting systems.",
+      "role": "Founder’s role: AV systems engineering and installation coordination."
+    },
+    {
+      "id": "proj-6",
+      "title": "Sound & Lighting Installations",
+      "tag": "Clubs, restaurants & entertainment venues · Ukraine & Crimea",
+      "description": "Turnkey acoustic and lighting systems for high-capacity venues, including Korsar Nightclub in Vasylkiv, Doctor Nagual Club and Pioneer Bowling Club in Simferopol, Horets Restaurant in Yalta, Baron Nightclub in Feodosia, and a 400-seat cinema in Crimea.",
+      "role": "Founder’s role: technical design, turnkey equipment delivery and commissioning."
+    },
+    {
+      "id": "proj-7",
+      "title": "Corporate Audiovisual Solutions",
+      "tag": "Enterprise & institutional AV · AVL Trading, Warsaw, Poland",
+      "description": "Commercial audiovisual and conference systems for corporate and public-sector environments, including Onet headquarters with dozens of connected conference rooms and facilities for Polish public institutions.",
+      "role": "Founder’s role: system design, equipment selection and turnkey project delivery."
+    },
+    {
+      "id": "proj-8",
+      "title": "DJ Performance & Club Nights",
+      "tag": "Live DJ sets, club openings & festivals · Ukraine & Europe",
+      "description": "Extensive performance track record across major club launches, commercial dance parties and private events, including the grand opening of Pharaoh Nightclub in Luhansk and landmark annual X-Mas Party events in Melitopol.",
+      "role": "Founder’s role: resident and guest DJ, musical curation and sound direction."
+    }
+  ],
+  "artists": [
+    {
+      "id": "artist-1",
+      "name": "DJ SANDROO",
+      "avatar": "images/artist-sandroo.svg",
+      "instagram": "https://www.instagram.com/sandroo_music/"
+    },
+    {
+      "id": "artist-2",
+      "name": "DJ Lyos",
+      "avatar": "images/artist-lyos.svg",
+      "instagram": "https://www.instagram.com/djlyos"
+    },
+    {
+      "id": "artist-3",
+      "name": "Iolantay",
+      "avatar": "images/artist-iolantay.svg",
+      "instagram": "https://www.instagram.com/iolantay"
+    },
+    {
+      "id": "artist-4",
+      "name": "Dimitry Frolov",
+      "avatar": "images/artist-frolov.svg",
+      "instagram": "https://www.instagram.com/dimitry.frolov.1"
+    },
+    {
+      "id": "artist-5",
+      "name": "Shylodelic",
+      "avatar": "images/artist-shylodelic.svg",
+      "instagram": "https://www.instagram.com/shylodelic"
+    },
+    {
+      "id": "artist-6",
+      "name": "Hardcore Buddhist",
+      "avatar": "images/artist-buddhist.svg",
+      "instagram": "https://www.instagram.com/hardcore_buddhist"
+    },
+    {
+      "id": "artist-7",
+      "name": "SVC Darkpsy",
+      "avatar": "images/artist-darkpsy.svg",
+      "instagram": "https://www.instagram.com/svcdarkpsy"
+    },
+    {
+      "id": "artist-8",
+      "name": "Yuri Alexeev",
+      "avatar": "images/artist-alexeev.svg",
+      "instagram": "https://www.instagram.com/yurialexeev.music"
+    },
+    {
+      "id": "artist-9",
+      "name": "TBA",
+      "avatar": "",
+      "isTba": true,
+      "status": "Spot open"
+    }
+  ]
+}

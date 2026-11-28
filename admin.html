@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<title>Leprechaun Lab – Панель администратора</title>
+<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/extras.css?v=22">
+<style>
+  /* Admin Panel Dedicated Styles */
+  :root {
+    --gold: #f3c34c;
+    --gold-bright: #ffe596;
+    --bg-dark: #0e0d0b;
+    --card-bg: rgba(22, 20, 16, 0.88);
+    --border-gold: rgba(243, 195, 76, 0.4);
+    --border-gold-focus: #f3c34c;
+  }
+  body {
+    background: #0a0a0b;
+    color: #e9e6df;
+    font-family: system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+  .admin-header {
+    background: rgba(12, 11, 10, 0.95);
+    border-bottom: 1.5px solid var(--border-gold);
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .admin-brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+  .admin-brand img {
+    height: 38px;
+    width: auto;
+  }
+  .admin-brand h1 {
+    font-size: 1.15rem;
+    color: var(--gold);
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .admin-actions {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex-wrap: wrap;
+  }
+  .btn-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem 1rem;
+    font-size: .84rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s ease;
+    border: 1px solid var(--border-gold);
+    background: rgba(26, 23, 16, 0.9);
+    color: var(--gold);
+  }
+  .btn-admin:hover {
+    background: rgba(243, 195, 76, 0.15);
+    border-color: var(--gold);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .btn-admin-primary {
+    background: linear-gradient(180deg, #ffe596 0%, #f6c744 55%, #dba21b 100%);
+    color: #1a1406;
+    border: none;
+    box-shadow: 0 0 14px rgba(246, 199, 68, 0.35);
+  }
+  .btn-admin-primary:hover {
+    background: linear-gradient(180deg, #fff 0%, #ffe596 40%, #f6c744 100%);
+    color: #000;
+    box-shadow: 0 0 20px rgba(246, 199, 68, 0.55);
+  }
+  .btn-admin-danger {
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+  }
+  .btn-admin-danger:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+    color: #fff;
+  }
+
+  /* Admin Main Layout */
+  .admin-container {
+    max-width: 72rem;
+    margin: 2rem auto;
+    padding: 0 1.25rem 4rem;
+  }
+
+  /* Navigation Tabs */
+  .admin-tabs {
+    display: flex;
+    gap: .5rem;
+    border-bottom: 1.5px solid rgba(243, 195, 76, 0.25);
+    padding-bottom: .5rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .admin-tab {
+    padding: .65rem 1.25rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #b5b0a4;
+    font-weight: 700;
+    font-size: .92rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .admin-tab:hover {
+    color: var(--gold);
+    background: rgba(243, 195, 76, 0.08);
+  }
+  .admin-tab.active {
+    color: #1a1406;
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* Tab Panels */
+  .tab-pane {
+    display: none;
+  }
+  .tab-pane.active {
+    display: block;
+    animation: fadeIn .25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Forms */
+  .admin-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-gold);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  }
+  .admin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+    padding-bottom: .85rem;
+    border-bottom: 1px dashed rgba(243, 195, 76, 0.25);
+  }
+  .admin-card-header h2 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  /* Form Controls */
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  .form-group label {
+    display: block;
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: .45rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .form-group .hint {
+    font-size: .8rem;
+    color: #9c978c;
+    margin-top: .35rem;
+  }
+  .form-control {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(10, 10, 11, 0.85);
+    border: 1px solid rgba(243, 195, 76, 0.4);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    color: #ffffff;
+    font-size: .95rem;
+    font-family: inherit;
+    transition: all .2s;
+  }
+  .form-control:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(243, 195, 76, 0.3);
+  }
+  textarea.form-control {
+    min-height: 100px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  /* Toggle Switch */
+  .toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(243, 195, 76, 0.08);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: .85rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #333;
+    transition: .3s;
+    border-radius: 28px;
+    border: 1px solid rgba(243, 195, 76, 0.4);
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+  }
+  input:checked + .slider {
+    background-color: #f3c34c;
+  }
+  input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: #12100b;
+  }
+  .toggle-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #ffffff;
+  }
+
+  /* Items List (Projects & Artists) */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .item-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    background: rgba(14, 13, 11, 0.85);
+    border: 1px solid rgba(243, 195, 76, 0.3);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    transition: border-color .2s;
+  }
+  .item-row:hover {
+    border-color: var(--gold);
+  }
+  .item-thumb {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--gold);
+    background: #000;
+    display: grid;
+    place-items: center;
+  }
+  .item-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 .25rem;
+  }
+  .item-desc {
+    font-size: .86rem;
+    color: #a8a398;
+    margin: 0;
+  }
+  .item-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    place-items: center;
+    padding: 1.5rem;
+  }
+  .modal-overlay.open {
+    display: grid;
+  }
+  .modal-box {
+    background: #14120e;
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 38rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+    position: relative;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid rgba(243, 195, 76, 0.3);
+  }
+  .modal-header h3 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 1.35rem;
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #1c1810;
+    border: 1.5px solid var(--gold);
+    color: #ffffff;
+    padding: 1rem 1.4rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    display: none;
+    font-size: .95rem;
+    max-width: 24rem;
+  }
+  .toast.show {
+    display: block;
+    animation: toastIn .3s ease;
+  }
+  @keyframes toastIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Login Gate Screen */
+  .login-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 40%, #1f1a10 0%, #0a0a0b 70%);
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+  }
+  .login-card {
+    background: rgba(18, 16, 13, 0.95);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 26rem;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(243, 195, 76, 0.2);
+  }
+  .login-card img {
+    height: 60px;
+    width: auto;
+    margin-bottom: 1rem;
+  }
+  .login-card h2 {
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin: 0 0 .5rem;
+  }
+  .login-card p {
+    color: #b5b0a4;
+    font-size: .9rem;
+    margin-bottom: 1.75rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Gate -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <img src="images/logo-new.png?v=20" alt="Leprechaun Lab">
+    <h2>Вход в панель администратора</h2>
+    <p>Введите пароль администратора для управления контентом сайта.</p>
+    <form id="loginForm">
+      <div class="form-group" style="text-align:left;">
+        <label for="adminPass">Пароль</label>
+        <input type="password" id="adminPass" class="form-control" placeholder="••••••••" required autofocus>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;text-align:left;font-size:.85rem;color:#b5b0a4;">
+        <input type="checkbox" id="rememberMe" checked>
+        <label for="rememberMe" style="cursor:pointer;margin:0;text-transform:none;color:inherit;font-weight:400;">Запомнить на этом устройстве</label>
+      </div>
+      <button type="submit" class="btn btn-shine" style="width:100%;padding:.75rem;font-size:1rem;font-weight:700;">Войти</button>
+      <p id="loginError" style="color:#ef4444;font-size:.85rem;margin-top:1rem;display:none;">Неверный пароль. Попробуйте еще раз.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="admin-header">
+  <div class="admin-brand">
+    <img src="images/logo-new.png?v=20" alt="Leprechaun Lab">
+    <h1>Leprechaun Lab · CMS</h1>
+  </div>
+  <div class="admin-actions">
+    <a href="index.html" target="_blank" class="btn-admin" id="btnLivePreview">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Предпросмотр
+    </a>
+    <button type="button" class="btn-admin" id="btnGithubSettings">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      GitHub Настройки
+    </button>
+    <button type="button" class="btn-admin" id="btnExportJson">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Скачать JSON
+    </button>
+    <button type="button" class="btn-admin btn-admin-primary" id="btnPublishGithub">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Опубликовать на GitHub
+    </button>
+    <button type="button" class="btn-admin btn-admin-danger" id="btnLogout" title="Выйти">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="admin-container">
+  <!-- Tabs Navigation -->
+  <nav class="admin-tabs" role="tablist">
+    <button type="button" class="admin-tab active" data-tab="announcements">📢 Анонсы</button>
+    <button type="button" class="admin-tab" data-tab="projects">📁 Selected Projects</button>
+    <button type="button" class="admin-tab" data-tab="artists">🎧 Artist Community</button>
+    <button type="button" class="admin-tab" data-tab="sections">✏️ Тексты секций</button>
+  </nav>
+
+  <!-- ==================== TAB 1: ANNOUNCEMENTS ==================== -->
+  <div class="tab-pane active" id="tab-announcements">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h2>Секция «Анонсы» (Announcements)</h2>
+        <span class="hint">Отображается сразу после главного экрана (Hero)</span>
+      </div>
+
+      <div class="toggle-wrap">
+        <label class="switch">
+          <input type="checkbox" id="announcementEnabled">
+          <span class="slider"></span>
+        </label>
+        <div>
+          <div class="toggle-label" id="announcementEnabledText">Отображать анонс на сайте</div>
+          <div class="hint">Включите галочку, чтобы блок анонса появился на главной странице</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="announcementBadge">Бейдж / Тип анонса</label>
+        <input type="text" id="announcementBadge" class="form-control" placeholder="Например: Upcoming Event / Special Announcement">
+      </div>
+
+      <div class="form-group">
+        <label for="announcementTitle">Заголовок события</label>
+        <input type="text" id="announcementTitle" class="form-control" placeholder="Например: St. Patrick’s Electronic Night 2027">
+      </div>
+
+      <div class="form-group">
+        <label for="announcementDate">Дата и локация</label>
+        <input type="text" id="announcementDate" class="form-control" placeholder="Например: Saturday, 14 March 2027 · Limerick, Ireland">
+      </div>
+
+      <div class="form-group">
+        <label for="announcementText">Текст анонса / Описание</label>
+        <textarea id="announcementText" class="form-control" rows="4" placeholder="Подробное описание события, лайнапа, звука и атмосферы..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Афиша / Фотография события</label>
+        <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:260px;">
+            <input type="text" id="announcementPosterUrl" class="form-control" placeholder="URL изображения или путь (например: images/announcement-sample.svg)">
+            <div style="margin-top:.75rem;display:flex;gap:.5rem;align-items:center;">
+              <label class="btn-admin" style="margin:0;cursor:pointer;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Загрузить фото с устройства
+                <input type="file" id="posterFileInput" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" class="btn-admin btn-admin-danger" id="btnClearPoster" style="display:none;">Удалить</button>
+            </div>
+            <div class="hint">Поддерживаются форматы JPG, PNG, WebP, SVG. Можно указать ссылку или загрузить файл.</div>
+          </div>
+          <div id="posterPreviewWrap" style="width:140px;height:175px;border:1px solid var(--border-gold);border-radius:10px;overflow:hidden;background:#000;display:grid;place-items:center;">
+            <img id="posterPreviewImg" src="" alt="Превью" style="width:100%;height:100%;object-fit:cover;display:none;">
+            <span id="posterPreviewPlaceholder" style="color:#777;font-size:.8rem;text-align:center;padding:.5rem;">Нет постера</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Кликабельные ссылки и кнопки</label>
+        <div id="announcementLinksList" style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:1rem;"></div>
+        <button type="button" class="btn-admin" id="btnAddAnnouncementLink">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Добавить кнопку / ссылку
+        </button>
+      </div>
+
+      <div style="margin-top:2rem;display:flex;justify-content:flex-end;gap:1rem;">
+        <button type="button" class="btn-admin btn-admin-primary" id="btnSaveAnnouncements">Сохранить анонс</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: PROJECTS ==================== -->
+  <div class="tab-pane" id="tab-projects">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h2>Карточки Selected Projects</h2>
+          <span class="hint">Управление портфолио и проектами Leprechaun Lab</span>
+        </div>
+        <button type="button" class="btn-admin btn-admin-primary" id="btnOpenAddProjectModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Добавить новый проект
+        </button>
+      </div>
+
+      <div class="item-list" id="projectsList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: ARTISTS ==================== -->
+  <div class="tab-pane" id="tab-artists">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div>
+          <h2>Artist Community</h2>
+          <span class="hint">Список артистов и резидентов сообщества</span>
+        </div>
+        <button type="button" class="btn-admin btn-admin-primary" id="btnOpenAddArtistModal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Добавить артиста
+        </button>
+      </div>
+
+      <div class="item-list" id="artistsList"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: SECTION TEXTS ==================== -->
+  <div class="tab-pane" id="tab-sections">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h2>Редактирование текстов сайта</h2>
+        <span class="hint">Изменение заголовков, описаний и контактных данных</span>
+      </div>
+
+      <!-- Hero Section -->
+      <h3 style="color:var(--gold);font-size:1.1rem;margin:1.5rem 0 .75rem;">1. Главный экран (Hero)</h3>
+      <div class="form-group">
+        <label for="secHeroPos">Подзаголовок позиционирования</label>
+        <input type="text" id="secHeroPos" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="secHeroSub">Краткое описание (Hero Sub)</label>
+        <textarea id="secHeroSub" class="form-control" rows="2"></textarea>
+      </div>
+
+      <!-- DJ Rabbit Section -->
+      <h3 style="color:var(--gold);font-size:1.1rem;margin:2rem 0 .75rem;border-top:1px dashed rgba(243,195,76,0.3);padding-top:1.5rem;">2. DJ Rabbit & Setup</h3>
+      <div class="form-group">
+        <label for="secDjRole">Роль / Титул</label>
+        <input type="text" id="secDjRole" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="secDjInsta">Ссылка на Instagram DJ Rabbit</label>
+        <input type="url" id="secDjInsta" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="secDjBio">Биография (абзацы через пустую строку)</label>
+        <textarea id="secDjBio" class="form-control" rows="4"></textarea>
+      </div>
+
+      <!-- Contact Section -->
+      <h3 style="color:var(--gold);font-size:1.1rem;margin:2rem 0 .75rem;border-top:1px dashed rgba(243,195,76,0.3);padding-top:1.5rem;">3. Контакты (Contact Zone)</h3>
+      <div class="form-group">
+        <label for="secContactPhone">Телефон</label>
+        <input type="text" id="secContactPhone" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="secContactEmail">Email</label>
+        <input type="email" id="secContactEmail" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="secContactLocation">Локация</label>
+        <input type="text" id="secContactLocation" class="form-control">
+      </div>
+
+      <div style="margin-top:2rem;display:flex;justify-content:flex-end;">
+        <button type="button" class="btn-admin btn-admin-primary" id="btnSaveSections">Сохранить тексты секций</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Modal: Project Editor -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="projectModalTitle">Добавить проект</h3>
+      <button type="button" class="modal-close" onclick="closeModal('projectModal')">&times;</button>
+    </div>
+    <form id="projectForm">
+      <input type="hidden" id="editProjectId">
+      <div class="form-group">
+        <label for="projTitle">Название проекта / мероприятия *</label>
+        <input type="text" id="projTitle" class="form-control" required placeholder="Например: Electronic Music Festival">
+      </div>
+      <div class="form-group">
+        <label for="projTag">Тег / Подзаголовок / Локация *</label>
+        <input type="text" id="projTag" class="form-control" required placeholder="Например: Sea of Azov & Crimea, Ukraine">
+      </div>
+      <div class="form-group">
+        <label for="projDesc">Описание проекта *</label>
+        <textarea id="projDesc" class="form-control" rows="3" required placeholder="Краткое содержание мероприятия, формат, масштабы..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="projRole">Роль основателя (Founder’s role)</label>
+        <input type="text" id="projRole" class="form-control" placeholder="Например: Founder’s role: event production, sound and live DJ sets.">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:2rem;">
+        <button type="button" class="btn-admin" onclick="closeModal('projectModal')">Отмена</button>
+        <button type="submit" class="btn-admin btn-admin-primary">Сохранить проект</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Artist Editor -->
+<div class="modal-overlay" id="artistModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="artistModalTitle">Добавить артиста</h3>
+      <button type="button" class="modal-close" onclick="closeModal('artistModal')">&times;</button>
+    </div>
+    <form id="artistForm">
+      <input type="hidden" id="editArtistId">
+      <div class="form-group">
+        <label for="artistName">DJ-никнейм / Имя артиста *</label>
+        <input type="text" id="artistName" class="form-control" required placeholder="Например: DJ SANDROO">
+      </div>
+      <div class="form-group">
+        <label for="artistInsta">Ссылка на Instagram *</label>
+        <input type="url" id="artistInsta" class="form-control" required placeholder="https://www.instagram.com/djname/">
+      </div>
+      <div class="form-group">
+        <label>Фотография / Аватар</label>
+        <div style="display:flex;gap:1rem;align-items:center;">
+          <input type="text" id="artistAvatar" class="form-control" placeholder="URL аватара (например: images/artist-sandroo.svg)">
+          <label class="btn-admin" style="margin:0;cursor:pointer;white-space:nowrap;">
+            Загрузить фото
+            <input type="file" id="artistFileInput" accept="image/*" style="display:none;">
+          </label>
+        </div>
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:.65rem;margin-top:1rem;">
+        <input type="checkbox" id="artistIsTba">
+        <label for="artistIsTba" style="margin:0;cursor:pointer;text-transform:none;">Слот открыт (TBA / Spot open)</label>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:2rem;">
+        <button type="button" class="btn-admin" onclick="closeModal('artistModal')">Отмена</button>
+        <button type="submit" class="btn-admin btn-admin-primary">Сохранить артиста</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: GitHub API Settings -->
+<div class="modal-overlay" id="githubModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Настройки публикации на GitHub</h3>
+      <button type="button" class="modal-close" onclick="closeModal('githubModal')">&times;</button>
+    </div>
+    <p style="color:#b5b0a4;font-size:.9rem;line-height:1.5;">
+      Для прямой публикации изменений на сайт введите ваш <strong>GitHub Personal Access Token (classic)</strong> с разрешением <code>repo</code>. Токен хранится безопасно только в локальном хранилище вашего браузера.
+    </p>
+    <div class="form-group">
+      <label for="ghToken">GitHub Personal Access Token *</label>
+      <input type="password" id="ghToken" class="form-control" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+      <div class="hint">Как получить: GitHub → Settings → Developer Settings → Personal access tokens → Generate new token (classic) с галочкой <code>repo</code>.</div>
+    </div>
+    <div class="form-group">
+      <label for="ghRepo">Репозиторий</label>
+      <input type="text" id="ghRepo" class="form-control" value="Alexandr-Styopin/Lepricon-lab">
+    </div>
+    <div class="form-group">
+      <label for="ghBranch">Ветка</label>
+      <input type="text" id="ghBranch" class="form-control" value="main">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:1rem;margin-top:1.5rem;">
+      <button type="button" class="btn-admin" onclick="closeModal('githubModal')">Отмена</button>
+      <button type="button" class="btn-admin btn-admin-primary" id="btnSaveGithubSettings">Сохранить токен</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="adminToast"></div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'leprechaun_lab_content';
+  const AUTH_KEY = 'leprechaun_admin_auth';
+  const GH_TOKEN_KEY = 'leprechaun_gh_token';
+  const GH_REPO_KEY = 'leprechaun_gh_repo';
+  const GH_BRANCH_KEY = 'leprechaun_gh_branch';
+  const DEFAULT_PASS = 'leprechaun';
+
+  let siteData = null;
+
+  // Show Toast
+  function showToast(msg, isSuccess = true) {
+    const t = document.getElementById('adminToast');
+    t.innerHTML = msg;
+    t.style.borderColor = isSuccess ? '#f3c34c' : '#ef4444';
+    t.className = 'toast show';
+    setTimeout(() => { t.className = 'toast'; }, 4000);
+  }
+
+  window.closeModal = function(id) {
+    const m = document.getElementById(id);
+    if (m) m.classList.remove('open');
+  };
+
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.classList.add('open');
+  }
+
+  // Auth gate
+  function checkAuth() {
+    const authed = sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY);
+    if (authed === 'true') {
+      document.getElementById('loginScreen').style.display = 'none';
+      loadData();
+    } else {
+      document.getElementById('loginScreen').style.display = 'grid';
+    }
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const pass = document.getElementById('adminPass').value;
+    const remember = document.getElementById('rememberMe').checked;
+    if (pass === DEFAULT_PASS) {
+      if (remember) localStorage.setItem(AUTH_KEY, 'true');
+      else sessionStorage.setItem(AUTH_KEY, 'true');
+      document.getElementById('loginScreen').style.display = 'none';
+      loadData();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  });
+
+  document.getElementById('btnLogout').addEventListener('click', () => {
+    if (confirm('Выйти из панели администратора?')) {
+      sessionStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(AUTH_KEY);
+      location.reload();
+    }
+  });
+
+  // Tab switching
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      const pane = document.getElementById('tab-' + tab.getAttribute('data-tab'));
+      if (pane) pane.classList.add('active');
+    });
+  });
+
+  // Load site data
+  function loadData() {
+    const local = localStorage.getItem(STORAGE_KEY);
+    if (local) {
+      try {
+        siteData = JSON.parse(local);
+        populateAll();
+        return;
+      } catch (e) {
+        console.warn('Local read error:', e);
+      }
+    }
+
+    fetch('data/content.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        siteData = data;
+        populateAll();
+      })
+      .catch(err => {
+        console.error('Fetch error:', err);
+        showToast('Ошибка загрузки content.json: ' + err.message, false);
+      });
+  }
+
+  function saveLocalData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData, null, 2));
+  }
+
+  function populateAll() {
+    if (!siteData) return;
+    populateAnnouncements();
+    populateProjects();
+    populateArtists();
+    populateSections();
+  }
+
+  // ================= 1. ANNOUNCEMENTS =================
+  function populateAnnouncements() {
+    const ann = siteData.announcement || {};
+    const enabledEl = document.getElementById('announcementEnabled');
+    enabledEl.checked = !!ann.enabled;
+    updateEnabledText(enabledEl.checked);
+
+    document.getElementById('announcementBadge').value = ann.badge || '';
+    document.getElementById('announcementTitle').value = ann.title || '';
+    document.getElementById('announcementDate').value = ann.date || '';
+    document.getElementById('announcementText').value = ann.text || '';
+    document.getElementById('announcementPosterUrl').value = ann.posterUrl || '';
+
+    updatePosterPreview(ann.posterUrl);
+    renderAnnouncementLinks(ann.links || []);
+  }
+
+  function updateEnabledText(val) {
+    document.getElementById('announcementEnabledText').textContent = val
+      ? 'Отображать анонс на сайте (Включено)'
+      : 'Скрыть анонс на сайте (Отключено)';
+  }
+
+  document.getElementById('announcementEnabled').addEventListener('change', e => {
+    updateEnabledText(e.target.checked);
+  });
+
+  function updatePosterPreview(url) {
+    const img = document.getElementById('posterPreviewImg');
+    const ph = document.getElementById('posterPreviewPlaceholder');
+    const clearBtn = document.getElementById('btnClearPoster');
+    if (url) {
+      img.src = url;
+      img.style.display = 'block';
+      ph.style.display = 'none';
+      clearBtn.style.display = 'inline-block';
+    } else {
+      img.src = '';
+      img.style.display = 'none';
+      ph.style.display = 'block';
+      clearBtn.style.display = 'none';
+    }
+  }
+
+  document.getElementById('announcementPosterUrl').addEventListener('input', e => {
+    updatePosterPreview(e.target.value.trim());
+  });
+
+  document.getElementById('btnClearPoster').addEventListener('click', () => {
+    document.getElementById('announcementPosterUrl').value = '';
+    document.getElementById('posterFileInput').value = '';
+    updatePosterPreview('');
+  });
+
+  document.getElementById('posterFileInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target.result;
+      document.getElementById('announcementPosterUrl').value = dataUrl;
+      updatePosterPreview(dataUrl);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function renderAnnouncementLinks(links) {
+    const container = document.getElementById('announcementLinksList');
+    container.innerHTML = '';
+    links.forEach((link, idx) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:.75rem;align-items:center;background:rgba(255,255,255,0.03);padding:.5rem;border-radius:8px;border:1px solid rgba(243,195,76,0.2);flex-wrap:wrap;';
+      row.innerHTML = `
+        <input type="text" class="form-control" style="flex:2;min-width:140px;" placeholder="Текст кнопки" value="${escapeHtml(link.label || '')}" data-idx="${idx}" data-field="label">
+        <input type="text" class="form-control" style="flex:3;min-width:180px;" placeholder="URL / Ссылка" value="${escapeHtml(link.url || '')}" data-idx="${idx}" data-field="url">
+        <label style="display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:#ddd;margin:0;cursor:pointer;white-space:nowrap;">
+          <input type="checkbox" ${link.primary ? 'checked' : ''} data-idx="${idx}" data-field="primary"> Главная
+        </label>
+        <button type="button" class="btn-admin btn-admin-danger" data-remove="${idx}" style="padding:.4rem .6rem;">✕</button>
+      `;
+      container.appendChild(row);
+    });
+
+    container.querySelectorAll('button[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-remove'), 10);
+        siteData.announcement.links.splice(idx, 1);
+        renderAnnouncementLinks(siteData.announcement.links);
+      });
+    });
+
+    container.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const idx = parseInt(inp.getAttribute('data-idx'), 10);
+        const fld = inp.getAttribute('data-field');
+        if (fld === 'primary') siteData.announcement.links[idx].primary = inp.checked;
+        else siteData.announcement.links[idx][fld] = inp.value;
+      });
+    });
+  }
+
+  document.getElementById('btnAddAnnouncementLink').addEventListener('click', () => {
+    if (!siteData.announcement) siteData.announcement = {};
+    if (!Array.isArray(siteData.announcement.links)) siteData.announcement.links = [];
+    siteData.announcement.links.push({ label: 'Купить билеты', url: '#contact', primary: siteData.announcement.links.length === 0 });
+    renderAnnouncementLinks(siteData.announcement.links);
+  });
+
+  document.getElementById('btnSaveAnnouncements').addEventListener('click', () => {
+    if (!siteData.announcement) siteData.announcement = {};
+    siteData.announcement.enabled = document.getElementById('announcementEnabled').checked;
+    siteData.announcement.badge = document.getElementById('announcementBadge').value.trim();
+    siteData.announcement.title = document.getElementById('announcementTitle').value.trim();
+    siteData.announcement.date = document.getElementById('announcementDate').value.trim();
+    siteData.announcement.text = document.getElementById('announcementText').value.trim();
+    siteData.announcement.posterUrl = document.getElementById('announcementPosterUrl').value.trim();
+    saveLocalData();
+    showToast('✓ Настройки анонса успешно сохранены локально!');
+  });
+
+  // ================= 2. PROJECTS =================
+  function populateProjects() {
+    const list = document.getElementById('projectsList');
+    list.innerHTML = '';
+    const projs = siteData.projects || [];
+    projs.forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML = `
+        <div style="font-weight:800;color:var(--gold);font-size:1.1rem;min-width:1.8rem;">#${idx + 1}</div>
+        <div>
+          <h4 class="item-title">${escapeHtml(p.title)}</h4>
+          <p class="item-desc">${escapeHtml(p.tag || '')}</p>
+        </div>
+        <div class="item-actions">
+          <button type="button" class="btn-admin" data-move-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn-admin" data-move-down="${idx}" ${idx === projs.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn-admin" data-edit-proj="${idx}">Редактировать</button>
+          <button type="button" class="btn-admin btn-admin-danger" data-del-proj="${idx}">Удалить</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('[data-edit-proj]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-edit-proj'), 10);
+        openEditProject(idx);
+      });
+    });
+
+    list.querySelectorAll('[data-del-proj]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-del-proj'), 10);
+        if (confirm(`Удалить проект "${siteData.projects[idx].title}"?`)) {
+          siteData.projects.splice(idx, 1);
+          saveLocalData();
+          populateProjects();
+          showToast('Проект удален.');
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-move-up]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-move-up'), 10);
+        if (idx > 0) {
+          const temp = siteData.projects[idx];
+          siteData.projects[idx] = siteData.projects[idx - 1];
+          siteData.projects[idx - 1] = temp;
+          saveLocalData();
+          populateProjects();
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-move-down]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-move-down'), 10);
+        if (idx < siteData.projects.length - 1) {
+          const temp = siteData.projects[idx];
+          siteData.projects[idx] = siteData.projects[idx + 1];
+          siteData.projects[idx + 1] = temp;
+          saveLocalData();
+          populateProjects();
+        }
+      });
+    });
+  }
+
+  function openEditProject(idx = null) {
+    const isNew = idx === null;
+    document.getElementById('projectModalTitle').textContent = isNew ? 'Добавить новый проект' : 'Редактировать проект';
+    document.getElementById('editProjectId').value = isNew ? '' : idx;
+
+    const p = isNew ? {} : siteData.projects[idx];
+    document.getElementById('projTitle').value = p.title || '';
+    document.getElementById('projTag').value = p.tag || '';
+    document.getElementById('projDesc').value = p.description || '';
+    document.getElementById('projRole').value = p.role || '';
+    openModal('projectModal');
+  }
+
+  document.getElementById('btnOpenAddProjectModal').addEventListener('click', () => openEditProject(null));
+
+  document.getElementById('projectForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const idVal = document.getElementById('editProjectId').value;
+    const title = document.getElementById('projTitle').value.trim();
+    const tag = document.getElementById('projTag').value.trim();
+    const desc = document.getElementById('projDesc').value.trim();
+    const role = document.getElementById('projRole').value.trim();
+
+    if (idVal === '') {
+      siteData.projects.push({
+        id: 'proj-' + Date.now(),
+        title, tag, description: desc, role
+      });
+      showToast('✓ Новый проект добавлен!');
+    } else {
+      const idx = parseInt(idVal, 10);
+      siteData.projects[idx].title = title;
+      siteData.projects[idx].tag = tag;
+      siteData.projects[idx].description = desc;
+      siteData.projects[idx].role = role;
+      showToast('✓ Проект обновлен!');
+    }
+    saveLocalData();
+    populateProjects();
+    closeModal('projectModal');
+  });
+
+  // ================= 3. ARTISTS =================
+  function populateArtists() {
+    const list = document.getElementById('artistsList');
+    list.innerHTML = '';
+    const arts = siteData.artists || [];
+    arts.forEach((a, idx) => {
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      const avatarSrc = a.avatar || 'images/artist-sandroo.svg';
+      row.innerHTML = `
+        <div style="font-weight:800;color:var(--gold);font-size:1.1rem;min-width:1.8rem;">#${idx + 1}</div>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <img src="${escapeHtml(avatarSrc)}" class="item-thumb" alt="${escapeHtml(a.name)}" onerror="this.src='images/artist-sandroo.svg'">
+          <div>
+            <h4 class="item-title">${escapeHtml(a.name)} ${a.isTba ? '<span style="color:#aaa;font-size:.8rem;font-weight:400;">(TBA)</span>' : ''}</h4>
+            <p class="item-desc">${escapeHtml(a.instagram || a.status || 'Нет ссылки')}</p>
+          </div>
+        </div>
+        <div class="item-actions">
+          <button type="button" class="btn-admin" data-move-art-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="btn-admin" data-move-art-down="${idx}" ${idx === arts.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="btn-admin" data-edit-art="${idx}">Редактировать</button>
+          <button type="button" class="btn-admin btn-admin-danger" data-del-art="${idx}">Удалить</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+
+    list.querySelectorAll('[data-edit-art]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-edit-art'), 10);
+        openEditArtist(idx);
+      });
+    });
+
+    list.querySelectorAll('[data-del-art]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-del-art'), 10);
+        if (confirm(`Удалить артиста "${siteData.artists[idx].name}"?`)) {
+          siteData.artists.splice(idx, 1);
+          saveLocalData();
+          populateArtists();
+          showToast('Артист удален.');
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-move-art-up]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-move-art-up'), 10);
+        if (idx > 0) {
+          const temp = siteData.artists[idx];
+          siteData.artists[idx] = siteData.artists[idx - 1];
+          siteData.artists[idx - 1] = temp;
+          saveLocalData();
+          populateArtists();
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-move-art-down]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-move-art-down'), 10);
+        if (idx < siteData.artists.length - 1) {
+          const temp = siteData.artists[idx];
+          siteData.artists[idx] = siteData.artists[idx + 1];
+          siteData.artists[idx + 1] = temp;
+          saveLocalData();
+          populateArtists();
+        }
+      });
+    });
+  }
+
+  function openEditArtist(idx = null) {
+    const isNew = idx === null;
+    document.getElementById('artistModalTitle').textContent = isNew ? 'Добавить нового артиста' : 'Редактировать артиста';
+    document.getElementById('editArtistId').value = isNew ? '' : idx;
+
+    const a = isNew ? {} : siteData.artists[idx];
+    document.getElementById('artistName').value = a.name || '';
+    document.getElementById('artistInsta').value = a.instagram || '';
+    document.getElementById('artistAvatar').value = a.avatar || '';
+    document.getElementById('artistIsTba').checked = !!a.isTba;
+    openModal('artistModal');
+  }
+
+  document.getElementById('btnOpenAddArtistModal').addEventListener('click', () => openEditArtist(null));
+
+  document.getElementById('artistFileInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('artistAvatar').value = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('artistForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const idVal = document.getElementById('editArtistId').value;
+    const name = document.getElementById('artistName').value.trim();
+    const instagram = document.getElementById('artistInsta').value.trim();
+    const avatar = document.getElementById('artistAvatar').value.trim() || 'images/artist-sandroo.svg';
+    const isTba = document.getElementById('artistIsTba').checked;
+
+    if (idVal === '') {
+      siteData.artists.push({
+        id: 'artist-' + Date.now(),
+        name, instagram, avatar, isTba,
+        status: isTba ? 'Spot open' : ''
+      });
+      showToast('✓ Новый артист добавлен!');
+    } else {
+      const idx = parseInt(idVal, 10);
+      siteData.artists[idx].name = name;
+      siteData.artists[idx].instagram = instagram;
+      siteData.artists[idx].avatar = avatar;
+      siteData.artists[idx].isTba = isTba;
+      if (isTba) siteData.artists[idx].status = 'Spot open';
+      showToast('✓ Артист обновлен!');
+    }
+    saveLocalData();
+    populateArtists();
+    closeModal('artistModal');
+  });
+
+  // ================= 4. SECTIONS =================
+  function populateSections() {
+    const s = siteData.sections || {};
+    if (s.hero) {
+      document.getElementById('secHeroPos').value = s.hero.positioning || '';
+      document.getElementById('secHeroSub').value = s.hero.subtext || '';
+    }
+    if (s.dj) {
+      document.getElementById('secDjRole').value = s.dj.role || '';
+      document.getElementById('secDjInsta').value = s.dj.instagram || '';
+      document.getElementById('secDjBio').value = Array.isArray(s.dj.bio) ? s.dj.bio.join('\n\n') : (s.dj.bio || '');
+    }
+    if (s.contact) {
+      document.getElementById('secContactPhone').value = s.contact.phone || '';
+      document.getElementById('secContactEmail').value = s.contact.email || '';
+      document.getElementById('secContactLocation').value = s.contact.location || '';
+    }
+  }
+
+  document.getElementById('btnSaveSections').addEventListener('click', () => {
+    if (!siteData.sections) siteData.sections = {};
+    if (!siteData.sections.hero) siteData.sections.hero = {};
+    siteData.sections.hero.positioning = document.getElementById('secHeroPos').value.trim();
+    siteData.sections.hero.subtext = document.getElementById('secHeroSub').value.trim();
+
+    if (!siteData.sections.dj) siteData.sections.dj = {};
+    siteData.sections.dj.role = document.getElementById('secDjRole').value.trim();
+    siteData.sections.dj.instagram = document.getElementById('secDjInsta').value.trim();
+    const bioText = document.getElementById('secDjBio').value.trim();
+    siteData.sections.dj.bio = bioText ? bioText.split('\n\n').filter(p => p.trim()) : [];
+
+    if (!siteData.sections.contact) siteData.sections.contact = {};
+    siteData.sections.contact.phone = document.getElementById('secContactPhone').value.trim();
+    siteData.sections.contact.phoneUrl = 'tel:' + siteData.sections.contact.phone.replace(/\s+/g, '');
+    siteData.sections.contact.email = document.getElementById('secContactEmail').value.trim();
+    siteData.sections.contact.location = document.getElementById('secContactLocation').value.trim();
+
+    saveLocalData();
+    showToast('✓ Тексты секций сохранены локально!');
+  });
+
+  // ================= EXPORT & GITHUB PUBLISH =================
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const jsonStr = JSON.stringify(siteData, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'content.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Файл content.json скачан.');
+  });
+
+  // GitHub Settings Modal
+  document.getElementById('btnGithubSettings').addEventListener('click', () => {
+    document.getElementById('ghToken').value = localStorage.getItem(GH_TOKEN_KEY) || '';
+    document.getElementById('ghRepo').value = localStorage.getItem(GH_REPO_KEY) || 'Alexandr-Styopin/Lepricon-lab';
+    document.getElementById('ghBranch').value = localStorage.getItem(GH_BRANCH_KEY) || 'main';
+    openModal('githubModal');
+  });
+
+  document.getElementById('btnSaveGithubSettings').addEventListener('click', () => {
+    const token = document.getElementById('ghToken').value.trim();
+    const repo = document.getElementById('ghRepo').value.trim();
+    const branch = document.getElementById('ghBranch').value.trim();
+
+    if (token) localStorage.setItem(GH_TOKEN_KEY, token);
+    else localStorage.removeItem(GH_TOKEN_KEY);
+
+    if (repo) localStorage.setItem(GH_REPO_KEY, repo);
+    if (branch) localStorage.setItem(GH_BRANCH_KEY, branch);
+
+    closeModal('githubModal');
+    showToast('✓ Настройки GitHub сохранены!');
+  });
+
+  // Direct GitHub API Commit
+  document.getElementById('btnPublishGithub').addEventListener('click', async () => {
+    const token = localStorage.getItem(GH_TOKEN_KEY);
+    const repo = localStorage.getItem(GH_REPO_KEY) || 'Alexandr-Styopin/Lepricon-lab';
+    const branch = localStorage.getItem(GH_BRANCH_KEY) || 'main';
+    const path = 'data/content.json';
+
+    if (!token) {
+      showToast('⚠️ Введите GitHub Token в настройках перед публикацией', false);
+      openModal('githubModal');
+      return;
+    }
+
+    const btn = document.getElementById('btnPublishGithub');
+    const oldText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = 'Публикация на GitHub...';
+
+    try {
+      // 1. Get current file sha
+      const getUrl = `https://api.github.com/repos/${repo}/contents/${path}?ref=${branch}`;
+      const getRes = await fetch(getUrl, {
+        headers: {
+          'Authorization': `token ${token}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      });
+
+      let sha = null;
+      if (getRes.ok) {
+        const fileData = await getRes.json();
+        sha = fileData.sha;
+      }
+
+      // 2. Encode UTF-8 content to base64
+      const jsonContent = JSON.stringify(siteData, null, 2);
+      const utf8Bytes = new TextEncoder().encode(jsonContent);
+      let binaryStr = '';
+      utf8Bytes.forEach(b => { binaryStr += String.fromCharCode(b); });
+      const base64Content = btoa(binaryStr);
+
+      // 3. Put updated file
+      const putUrl = `https://api.github.com/repos/${repo}/contents/${path}`;
+      const putBody = {
+        message: 'content: update site data via Admin Portal',
+        content: base64Content,
+        branch: branch
+      };
+      if (sha) putBody.sha = sha;
+
+      const putRes = await fetch(putUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `token ${token}`,
+          'Content-Type': 'application/json',
+          'Accept': 'application/vnd.github.v3+json'
+        },
+        body: JSON.stringify(putBody)
+      });
+
+      if (!putRes.ok) {
+        const errJson = await putRes.json().catch(() => ({}));
+        throw new Error(errJson.message || 'HTTP ' + putRes.status);
+      }
+
+      saveLocalData();
+      showToast('🎉 Успешно опубликовано на GitHub! Через 1-2 минуты изменения появятся на сайте.');
+    } catch (err) {
+      console.error('Publish error:', err);
+      showToast('❌ Ошибка публикации на GitHub: ' + err.message, false);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = oldText;
+    }
+  });
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  checkAuth();
+})();
+</script>
+</body>
+</html>
