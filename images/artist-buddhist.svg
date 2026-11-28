@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="bg-buddhist" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#241e12"/>
+      <stop offset="60%" stop-color="#12110e"/>
+      <stop offset="100%" stop-color="#0a0a0b"/>
+    </radialGradient>
+    <linearGradient id="gold-buddhist" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe596"/>
+      <stop offset="50%" stop-color="#f3c34c"/>
+      <stop offset="100%" stop-color="#b6831e"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="118" fill="url(#bg-buddhist)" stroke="url(#gold-buddhist)" stroke-width="2.5"/>
+  <!-- Mandala / Lotus sound symbol -->
+  <circle cx="120" cy="108" r="44" fill="none" stroke="url(#gold-buddhist)" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="120" cy="108" r="30" fill="rgba(243, 195, 76, 0.12)" stroke="url(#gold-buddhist)" stroke-width="2.5"/>
+  <!-- Lotus petals / Bass wave -->
+  <path d="M120 86 C112 98 106 108 120 120 C134 108 128 98 120 86 Z" fill="url(#gold-buddhist)"/>
+  <path d="M102 108 C110 102 118 106 120 120 C108 122 100 116 102 108 Z" fill="url(#gold-buddhist)" opacity="0.8"/>
+  <path d="M138 108 C130 102 122 106 120 120 C132 122 140 116 138 108 Z" fill="url(#gold-buddhist)" opacity="0.8"/>
+  <!-- Base sound arch -->
+  <path d="M58 204 c0-36 28-54 62-54 s62 18 62 54" fill="none" stroke="url(#gold-buddhist)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
