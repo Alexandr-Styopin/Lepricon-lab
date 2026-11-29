@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/extras.css?v=23">
+<link rel="stylesheet" href="css/extras.css?v=25">
 </head>
 <body>
 
@@ -26,6 +26,7 @@
   <symbol id="i-tower" viewBox="0 0 24 24"><circle cx="12" cy="7" r="1.5"/><path d="M12 8.5V21M9 21l3-8 3 8M7.2 4.8a6 6 0 0 0 0 4.4M16.8 4.8a6 6 0 0 1 0 4.4"/></symbol>
   <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -38,6 +39,7 @@
     <a href="#parties">Parties</a>
     <a href="#projects">Projects</a>
     <a href="#collab">Collaborate</a>
+    <a href="#sponsors">Sponsors</a>
     <a href="#dj">DJ &amp; Setup</a>
     <a href="#community">Community</a>
     <a href="#contact">Contact</a>
@@ -292,6 +294,47 @@
     </div>
   </section>
 
+  <!-- Partners & Sponsors Section -->
+  <section id="sponsors" class="panel panel--wide sponsors-section" aria-label="Official Partners &amp; Sponsors">
+    <div class="sponsors-header">
+      <h2>Partners &amp; Sponsors</h2>
+      <p class="sponsors-sub">Trusted venues and brands collaborating with Leprechaun Lab to deliver exceptional event experiences.</p>
+    </div>
+
+    <div class="sponsors-grid">
+      <article class="sponsor-card">
+        <div class="sponsor-card__badge-row">
+          <span class="sponsor-badge">Official Venue Partner</span>
+          <span class="sponsor-stars">★★★★ 4-Star Boutique Hotel</span>
+        </div>
+        
+        <div class="sponsor-card__body">
+          <div class="sponsor-card__logo-wrap">
+            <a href="https://www.longcourthousehotel.ie/" target="_blank" rel="noopener" class="sponsor-card__logo-link" aria-label="Longcourt House Hotel website">
+              <img class="sponsor-card__logo" src="images/sponsor-longcourt.svg" width="220" height="220" alt="Longcourt House Hotel Crest Logo" loading="lazy">
+            </a>
+          </div>
+
+          <div class="sponsor-card__info">
+            <div class="sponsor-card__meta">
+              <span class="sponsor-location">
+                <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+                Newcastle West, Co. Limerick, Ireland
+              </span>
+            </div>
+            <h3 class="sponsor-card__title">Longcourt House Hotel</h3>
+            <p class="sponsor-card__desc">A premier 4-star boutique hotel set in Newcastle West, County Limerick. As an official venue partner of Leprechaun Lab, Longcourt House Hotel collaborates on curated electronic music nights, bespoke private celebrations, corporate events, and luxury wedding productions — combining refined Irish hospitality with world-class sound and lighting production.</p>
+            
+            <div class="sponsor-card__actions">
+              <a class="btn btn-shine btn-sm" href="https://www.longcourthousehotel.ie/" target="_blank" rel="noopener">Visit Hotel Website</a>
+              <a class="btn btn-outline btn-sm" href="#contact">Partner With Us</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section id="dj" class="panel panel--wide">
     <span id="setup" class="anchor" aria-hidden="true"></span>
     <span id="services" class="anchor" aria-hidden="true"></span>
@@ -487,7 +530,26 @@
   </div>
 
   <footer class="site-footer">
-    <p>© 2027 Leprechaun Lab · Events &amp; Production in Ireland · <a href="admin.html" class="admin-portal-link">Admin Portal</a></p>
+    <div class="footer-wrap">
+      <p class="footer-copy">© 2027 Leprechaun Lab · Events &amp; Production in Ireland</p>
+      
+      <div class="footer-dev">
+        <span class="footer-dev__role">Web Development:</span>
+        <span class="footer-dev__author">Alexandr Styopin</span>
+        <div class="footer-dev__links">
+          <a class="footer-dev__badge" href="https://github.com/Alexandr-Styopin" target="_blank" rel="noopener" aria-label="Alexandr Styopin on GitHub">
+            <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="footer-dev__badge" href="https://www.instagram.com/sandroo_music/" target="_blank" rel="noopener" aria-label="sandroo_music on Instagram">
+            <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>
+            <span>sandroo_music</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="footer-admin"><a href="admin.html" class="admin-portal-link">Admin Portal</a></p>
+    </div>
   </footer>
 </main>
 
@@ -776,6 +838,6 @@
     };
   })();
 </script>
-<script src="js/site-data.js?v=1"></script>
+<script src="js/site-data.js?v=2"></script>
 </body>
 </html>

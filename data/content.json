@@ -263,5 +263,17 @@
       "isTba": true,
       "status": "Spot open"
     }
+  ],
+  "sponsors": [
+    {
+      "id": "sponsor-1",
+      "name": "Longcourt House Hotel",
+      "badge": "Official Venue Partner",
+      "stars": "★★★★ 4-Star Boutique Hotel",
+      "location": "Newcastle West, Co. Limerick, Ireland",
+      "logo": "images/sponsor-longcourt.svg",
+      "description": "A premier 4-star boutique hotel set in Newcastle West, County Limerick. As an official venue partner of Leprechaun Lab, Longcourt House Hotel collaborates on curated electronic music nights, bespoke private celebrations, corporate events, and luxury wedding productions — combining refined Irish hospitality with world-class sound and lighting production.",
+      "website": "https://www.longcourthousehotel.ie/"
+    }
   ]
 }

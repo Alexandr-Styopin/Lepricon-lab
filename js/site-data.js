@@ -187,6 +187,46 @@
     }
   }
 
+  function applySponsors(sponsors) {
+    if (!Array.isArray(sponsors) || sponsors.length === 0) return;
+    const grid = document.querySelector('.sponsors-grid');
+    if (!grid) return;
+
+    grid.innerHTML = sponsors.map(s => `
+      <article class="sponsor-card">
+        <div class="sponsor-card__badge-row">
+          <span class="sponsor-badge">${escapeHtml(s.badge || 'Official Partner')}</span>
+          ${s.stars ? `<span class="sponsor-stars">${escapeHtml(s.stars)}</span>` : ''}
+        </div>
+        
+        <div class="sponsor-card__body">
+          <div class="sponsor-card__logo-wrap">
+            <a href="${escapeHtml(s.website || '#')}" target="_blank" rel="noopener" class="sponsor-card__logo-link" aria-label="${escapeHtml(s.name)} website">
+              <img class="sponsor-card__logo" src="${escapeHtml(s.logo || 'images/sponsor-longcourt.svg')}" width="220" height="220" alt="${escapeHtml(s.name)} Logo" loading="lazy">
+            </a>
+          </div>
+
+          <div class="sponsor-card__info">
+            ${s.location ? `
+            <div class="sponsor-card__meta">
+              <span class="sponsor-location">
+                <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+                ${escapeHtml(s.location)}
+              </span>
+            </div>` : ''}
+            <h3 class="sponsor-card__title">${escapeHtml(s.name)}</h3>
+            <p class="sponsor-card__desc">${escapeHtml(s.description || '')}</p>
+            
+            <div class="sponsor-card__actions">
+              ${s.website ? `<a class="btn btn-shine btn-sm" href="${escapeHtml(s.website)}" target="_blank" rel="noopener">Visit Hotel Website</a>` : ''}
+              <a class="btn btn-outline btn-sm" href="#contact">Partner With Us</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
   function showAdminPreviewBanner() {
     if (document.getElementById('adminPreviewBanner')) return;
     const banner = document.createElement('div');
@@ -214,6 +254,7 @@
         applySectionTexts(data.sections);
         applyProjects(data.projects);
         applyArtists(data.artists);
+        applySponsors(data.sponsors);
         showAdminPreviewBanner();
         return;
       } catch (e) {
@@ -232,6 +273,7 @@
         applySectionTexts(data.sections);
         applyProjects(data.projects);
         applyArtists(data.artists);
+        applySponsors(data.sponsors);
       })
       .catch(err => {
         console.warn('Using embedded HTML content (content.json fetch error):', err);

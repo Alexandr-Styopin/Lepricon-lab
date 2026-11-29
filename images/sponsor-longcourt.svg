@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <radialGradient id="lhBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#221b10"/>
+      <stop offset="70%" stop-color="#12100d"/>
+      <stop offset="100%" stop-color="#0a0a0b"/>
+    </radialGradient>
+    <linearGradient id="lhGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe596"/>
+      <stop offset="45%" stop-color="#f6c744"/>
+      <stop offset="100%" stop-color="#cf9416"/>
+    </linearGradient>
+    <linearGradient id="lhRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6cf5d"/>
+      <stop offset="50%" stop-color="#73561a"/>
+      <stop offset="100%" stop-color="#f6cf5d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="250" cy="250" r="236" fill="url(#lhBg)"/>
+  <circle cx="250" cy="250" r="236" fill="none" stroke="url(#lhRing)" stroke-width="2.5" opacity="0.85"/>
+  <circle cx="250" cy="250" r="222" fill="none" stroke="#f3c34c" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+  <!-- Top 4 Stars (4-Star Boutique Hotel) -->
+  <g transform="translate(250, 95)" fill="url(#lhGold)">
+    <!-- Star 1 -->
+    <path d="M -45 0 L -41 7 L -33 8 L -39 14 L -37 22 L -45 18 L -53 22 L -51 14 L -57 8 L -49 7 Z"/>
+    <!-- Star 2 -->
+    <path d="M -15 -4 L -11 3 L -3 4 L -9 10 L -7 18 L -15 14 L -23 18 L -21 10 L -27 4 L -19 3 Z"/>
+    <!-- Star 3 -->
+    <path d="M 15 -4 L 19 3 L 27 4 L 21 10 L 23 18 L 15 14 L 7 18 L 9 10 L 3 4 L 11 3 Z"/>
+    <!-- Star 4 -->
+    <path d="M 45 0 L 49 7 L 57 8 L 51 14 L 53 22 L 45 18 L 37 22 L 39 14 L 33 8 L 41 7 Z"/>
+  </g>
+
+  <!-- Central Crest Ornament & Monogram LH -->
+  <g transform="translate(250, 215)">
+    <!-- Shield / Diamond Contour -->
+    <path d="M 0 -75 L 65 -20 L 50 55 L 0 75 L -50 55 L -65 -20 Z" fill="#17140e" stroke="url(#lhGold)" stroke-width="2"/>
+    <path d="M 0 -65 L 54 -18 L 42 46 L 0 63 L -42 46 L -54 -18 Z" fill="none" stroke="#f6cf5d" stroke-width="1" opacity="0.4"/>
+
+    <!-- Interlocking Monogram LH -->
+    <text x="-12" y="24" text-anchor="middle" font-family="'Times New Roman', 'Baskerville', 'Playfair Display', serif" font-size="64" font-weight="700" fill="url(#lhGold)" letter-spacing="-2">L</text>
+    <text x="14" y="24" text-anchor="middle" font-family="'Times New Roman', 'Baskerville', 'Playfair Display', serif" font-size="64" font-weight="700" fill="url(#lhGold)" letter-spacing="-2">H</text>
+  </g>
+
+  <!-- Hotel Name -->
+  <text x="250" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="900" fill="#ffffff" letter-spacing="4">LONGCOURT</text>
+  <text x="250" y="375" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="url(#lhGold)" letter-spacing="7">HOUSE HOTEL</text>
+
+  <!-- Location Banner / Est -->
+  <line x1="160" y1="400" x2="340" y2="400" stroke="#f3c34c" stroke-width="1" opacity="0.5"/>
+  <text x="250" y="425" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#a8a396" letter-spacing="3">NEWCASTLE WEST · LIMERICK</text>
+</svg>
