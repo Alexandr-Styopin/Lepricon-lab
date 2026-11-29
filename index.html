@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/extras.css?v=26">
+<link rel="stylesheet" href="css/extras.css?v=27">
 </head>
 <body>
 
@@ -367,60 +367,6 @@
             <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
           </div>
         </article>
-
-        <!-- Card 4: Placeholder Slot -->
-        <article class="sponsor-card sponsor-card--placeholder">
-          <div class="sponsor-card__badge-row">
-            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
-          </div>
-          <div class="sponsor-card__avatar-wrap">
-            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
-              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
-            </div>
-          </div>
-          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
-          <p class="sponsor-card__tag">Support a cultural project</p>
-          <p class="sponsor-card__role">Connect your brand with electronic music audiences</p>
-          <div class="sponsor-card__actions">
-            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
-          </div>
-        </article>
-
-        <!-- Card 5: Placeholder Slot -->
-        <article class="sponsor-card sponsor-card--placeholder">
-          <div class="sponsor-card__badge-row">
-            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
-          </div>
-          <div class="sponsor-card__avatar-wrap">
-            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
-              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
-            </div>
-          </div>
-          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
-          <p class="sponsor-card__tag">Support a cultural project</p>
-          <p class="sponsor-card__role">Bespoke events, activations &amp; hospitality</p>
-          <div class="sponsor-card__actions">
-            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
-          </div>
-        </article>
-
-        <!-- Card 6: Placeholder Slot -->
-        <article class="sponsor-card sponsor-card--placeholder">
-          <div class="sponsor-card__badge-row">
-            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
-          </div>
-          <div class="sponsor-card__avatar-wrap">
-            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
-              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
-            </div>
-          </div>
-          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
-          <p class="sponsor-card__tag">Support a cultural project</p>
-          <p class="sponsor-card__role">Get in touch to explore sponsorship tiers</p>
-          <div class="sponsor-card__actions">
-            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
-          </div>
-        </article>
       </div>
     </div>
 
@@ -436,45 +382,41 @@
       <div class="founder-info">
         <h2>DJ Rabbit</h2>
         <p class="role-line">Founder · Art Director · Headliner</p>
-        <div class="founder-socials">
+
+        <!-- Bio, The Setup & Instagram on the same line -->
+        <div class="founder-controls">
+          <button type="button" class="founder-btn" id="djTabBio" aria-expanded="false" aria-controls="djPanelBio">
+            <span>Bio</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <button type="button" class="founder-btn" id="djTabSetup" aria-expanded="false" aria-controls="djPanelSetup">
+            <span>The Setup</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
           <a class="founder-social" href="https://www.instagram.com/dj_rabbit/" target="_blank" rel="noopener" aria-label="DJ Rabbit on Instagram">
             <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>
           </a>
         </div>
 
-        <div class="founder-expandables">
-          <!-- Bio Dropdown -->
-          <details class="accordion-item" id="dj-bio">
-            <summary class="link-accordion">
-              <span class="link-accordion__title">Bio</span>
-              <span class="arrow" aria-hidden="true">▾</span>
-            </summary>
-            <div class="accordion-content">
-              <p>With over 20 years of experience behind the decks and in event production, DJ Rabbit sets the musical direction of Leprechaun Lab. From underground techno to corporate and private events, every open-format set is built around the audience, and his production background means music, sound and light are planned together.</p>
-              <p>Based in Ireland, available nationwide for clubs, corporate parties, private celebrations and special events.</p>
+        <!-- Single unified content panel below -->
+        <div class="founder-panel" id="djFounderPanel">
+          <div class="founder-panel__content" id="djPanelBio" hidden>
+            <p>With over 20 years of experience behind the decks and in event production, DJ Rabbit sets the musical direction of Leprechaun Lab. From underground techno to corporate and private events, every open-format set is built around the audience, and his production background means music, sound and light are planned together.</p>
+            <p>Based in Ireland, available nationwide for clubs, corporate parties, private celebrations and special events.</p>
+          </div>
+          <div class="founder-panel__content" id="djPanelSetup" hidden>
+            <p>We bring our own professional sound and lighting. When our standard setup suits your venue, the same team that plays the music also looks after how the room sounds and feels, so there are fewer separate suppliers to hire and coordinate. Our current setup is designed for indoor events of up to 100 guests, and can be combined with a DJ set for any style of music, from jazz to modern dance.</p>
+            <div class="tech-spec">
+              <h4>Technical Specification</h4>
+              <ul class="list">
+                <li><strong>Sound:</strong> Electro-Voice ETX professional sound system</li>
+                <li><strong>DJ controller:</strong> Roland DJ-707M</li>
+                <li><strong>Microphone:</strong> Shure</li>
+                <li><strong>Lighting:</strong> Two Stairville Moving Head Spot 250s, UV lamp, strobe and LED wash lighting</li>
+              </ul>
+              <p class="spec-note">Available as a complete DJ, sound and lighting package for corporate events, bars, clubs and private parties, including Christmas and New Year celebrations.</p>
             </div>
-          </details>
-
-          <!-- The Setup Dropdown -->
-          <details class="accordion-item" id="dj-setup">
-            <summary class="link-accordion">
-              <span class="link-accordion__title">The Setup</span>
-              <span class="arrow" aria-hidden="true">▾</span>
-            </summary>
-            <div class="accordion-content">
-              <p>We bring our own professional sound and lighting. When our standard setup suits your venue, the same team that plays the music also looks after how the room sounds and feels, so there are fewer separate suppliers to hire and coordinate. Our current setup is designed for indoor events of up to 100 guests, and can be combined with a DJ set for any style of music, from jazz to modern dance.</p>
-              <div class="tech-spec">
-                <h4>Technical Specification</h4>
-                <ul class="list">
-                  <li><strong>Sound:</strong> Electro-Voice ETX professional sound system</li>
-                  <li><strong>DJ controller:</strong> Roland DJ-707M</li>
-                  <li><strong>Microphone:</strong> Shure</li>
-                  <li><strong>Lighting:</strong> Two Stairville Moving Head Spot 250s, UV lamp, strobe and LED wash lighting</li>
-                </ul>
-                <p class="spec-note">Available as a complete DJ, sound and lighting package for corporate events, bars, clubs and private parties, including Christmas and New Year celebrations.</p>
-              </div>
-            </div>
-          </details>
+          </div>
         </div>
       </div>
     </div>
@@ -626,20 +568,15 @@
     <div class="footer-wrap">
       <p class="footer-copy">© 2027 Leprechaun Lab · Events &amp; Production in Ireland</p>
       
-      <div class="footer-dev">
-        <span class="footer-dev__role">Web Development:</span>
-        <span class="footer-dev__author">Alexandr Styopin</span>
-        <div class="footer-dev__links">
-          <a class="footer-dev__badge" href="https://github.com/Alexandr-Styopin" target="_blank" rel="noopener" aria-label="Alexandr Styopin on GitHub">
-            <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
-            <span>GitHub</span>
-          </a>
-          <a class="footer-dev__badge" href="https://www.instagram.com/sandroo_music/" target="_blank" rel="noopener" aria-label="sandroo_music on Instagram">
-            <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>
-            <span>sandroo_music</span>
-          </a>
-        </div>
-      </div>
+      <p class="footer-dev">
+        <span>Web Development: Alexandr Styopin</span>
+        <a class="footer-dev__link" href="https://github.com/Alexandr-Styopin" target="_blank" rel="noopener" aria-label="Alexandr Styopin on GitHub">
+          <svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+        <a class="footer-dev__link" href="https://www.instagram.com/sandroo_music/" target="_blank" rel="noopener" aria-label="sandroo_music on Instagram">
+          <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>
+        </a>
+      </p>
 
       <p class="footer-admin"><a href="admin.html" class="admin-portal-link">Admin Portal</a></p>
     </div>
@@ -993,6 +930,11 @@
       totalSlides = Math.ceil(cards.length / perPage);
       if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
 
+      // Hide navigation and dots when there is only 1 slide
+      const navContainer = prevBtn.closest('.sponsors-nav');
+      if (navContainer) navContainer.style.display = totalSlides <= 1 ? 'none' : 'flex';
+      if (dotsContainer) dotsContainer.style.display = totalSlides <= 1 ? 'none' : 'flex';
+
       slider.innerHTML = '';
       slider.style.transform = '';
 
@@ -1049,7 +991,60 @@
       buildSlides();
     };
   })();
+
+  // DJ Rabbit Bio & Setup Single-Panel Tabs
+  (function initDjTabs() {
+    const tabBio = document.getElementById('djTabBio');
+    const tabSetup = document.getElementById('djTabSetup');
+    const panel = document.getElementById('djFounderPanel');
+    const panelBio = document.getElementById('djPanelBio');
+    const panelSetup = document.getElementById('djPanelSetup');
+    if (!tabBio || !tabSetup || !panel || !panelBio || !panelSetup) return;
+
+    function openTab(which) {
+      if (which === 'bio') {
+        const isAlreadyOpen = tabBio.classList.contains('is-active');
+        if (isAlreadyOpen) {
+          closeAll();
+        } else {
+          tabBio.classList.add('is-active');
+          tabBio.setAttribute('aria-expanded', 'true');
+          tabSetup.classList.remove('is-active');
+          tabSetup.setAttribute('aria-expanded', 'false');
+          panel.classList.add('is-open');
+          panelBio.hidden = false;
+          panelSetup.hidden = true;
+        }
+      } else if (which === 'setup') {
+        const isAlreadyOpen = tabSetup.classList.contains('is-active');
+        if (isAlreadyOpen) {
+          closeAll();
+        } else {
+          tabSetup.classList.add('is-active');
+          tabSetup.setAttribute('aria-expanded', 'true');
+          tabBio.classList.remove('is-active');
+          tabBio.setAttribute('aria-expanded', 'false');
+          panel.classList.add('is-open');
+          panelSetup.hidden = false;
+          panelBio.hidden = true;
+        }
+      }
+    }
+
+    function closeAll() {
+      tabBio.classList.remove('is-active');
+      tabBio.setAttribute('aria-expanded', 'false');
+      tabSetup.classList.remove('is-active');
+      tabSetup.setAttribute('aria-expanded', 'false');
+      panel.classList.remove('is-open');
+      panelBio.hidden = true;
+      panelSetup.hidden = true;
+    }
+
+    tabBio.addEventListener('click', () => openTab('bio'));
+    tabSetup.addEventListener('click', () => openTab('setup'));
+  })();
 </script>
-<script src="js/site-data.js?v=3"></script>
+<script src="js/site-data.js?v=4"></script>
 </body>
 </html>

@@ -294,36 +294,6 @@
       "isPlaceholder": true,
       "ctaText": "Partner With Us",
       "ctaUrl": "#contact"
-    },
-    {
-      "id": "sponsor-4",
-      "name": "Become Our Sponsor",
-      "badge": "Available Spot",
-      "tag": "Support a cultural project",
-      "role": "Connect your brand with electronic music audiences",
-      "isPlaceholder": true,
-      "ctaText": "Partner With Us",
-      "ctaUrl": "#contact"
-    },
-    {
-      "id": "sponsor-5",
-      "name": "Become Our Sponsor",
-      "badge": "Available Spot",
-      "tag": "Support a cultural project",
-      "role": "Bespoke events, activations & hospitality",
-      "isPlaceholder": true,
-      "ctaText": "Partner With Us",
-      "ctaUrl": "#contact"
-    },
-    {
-      "id": "sponsor-6",
-      "name": "Become Our Sponsor",
-      "badge": "Available Spot",
-      "tag": "Support a cultural project",
-      "role": "Get in touch to explore sponsorship tiers",
-      "isPlaceholder": true,
-      "ctaText": "Partner With Us",
-      "ctaUrl": "#contact"
     }
   ]
 }

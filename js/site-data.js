@@ -82,7 +82,7 @@
       if (insta && sections.dj.instagram) insta.href = sections.dj.instagram;
 
       if (sections.dj.bio && Array.isArray(sections.dj.bio)) {
-        const bioContent = document.querySelector('#dj-bio .accordion-content');
+        const bioContent = document.querySelector('#djPanelBio, #dj-bio .accordion-content');
         if (bioContent) {
           bioContent.innerHTML = sections.dj.bio.map(p => `<p>${escapeHtml(p)}</p>`).join('');
         }
