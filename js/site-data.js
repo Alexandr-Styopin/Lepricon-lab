@@ -189,42 +189,54 @@
 
   function applySponsors(sponsors) {
     if (!Array.isArray(sponsors) || sponsors.length === 0) return;
-    const grid = document.querySelector('.sponsors-grid');
-    if (!grid) return;
+    const slider = document.getElementById('sponsorsSlider');
+    if (!slider) return;
 
-    grid.innerHTML = sponsors.map(s => `
-      <article class="sponsor-card">
-        <div class="sponsor-card__badge-row">
-          <span class="sponsor-badge">${escapeHtml(s.badge || 'Official Partner')}</span>
-          ${s.stars ? `<span class="sponsor-stars">${escapeHtml(s.stars)}</span>` : ''}
-        </div>
-        
-        <div class="sponsor-card__body">
-          <div class="sponsor-card__logo-wrap">
-            <a href="${escapeHtml(s.website || '#')}" target="_blank" rel="noopener" class="sponsor-card__logo-link" aria-label="${escapeHtml(s.name)} website">
-              <img class="sponsor-card__logo" src="${escapeHtml(s.logo || 'images/sponsor-longcourt.svg')}" width="220" height="220" alt="${escapeHtml(s.name)} Logo" loading="lazy">
-            </a>
+    const newCards = sponsors.map(s => {
+      const article = document.createElement('article');
+      article.className = 'sponsor-card' + (s.isPlaceholder ? ' sponsor-card--placeholder' : '');
+      article.setAttribute('data-id', s.id || '');
+
+      if (s.isPlaceholder) {
+        article.innerHTML = `
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge sponsor-badge--slot">${escapeHtml(s.badge || 'Available Spot')}</span>
           </div>
-
-          <div class="sponsor-card__info">
-            ${s.location ? `
-            <div class="sponsor-card__meta">
-              <span class="sponsor-location">
-                <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-                ${escapeHtml(s.location)}
-              </span>
-            </div>` : ''}
-            <h3 class="sponsor-card__title">${escapeHtml(s.name)}</h3>
-            <p class="sponsor-card__desc">${escapeHtml(s.description || '')}</p>
-            
-            <div class="sponsor-card__actions">
-              ${s.website ? `<a class="btn btn-shine btn-sm" href="${escapeHtml(s.website)}" target="_blank" rel="noopener">Visit Hotel Website</a>` : ''}
-              <a class="btn btn-outline btn-sm" href="#contact">Partner With Us</a>
+          <div class="sponsor-card__avatar-wrap">
+            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
             </div>
           </div>
-        </div>
-      </article>
-    `).join('');
+          <h3 class="sponsor-card__name">${escapeHtml(s.name || 'Become Our Sponsor')}</h3>
+          <p class="sponsor-card__tag">${escapeHtml(s.tag || 'Support a cultural project')}</p>
+          <p class="sponsor-card__role">${escapeHtml(s.role || '')}</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-outline" href="${escapeHtml(s.ctaUrl || '#contact')}">${escapeHtml(s.ctaText || 'Partner With Us')}</a>
+          </div>
+        `;
+      } else {
+        article.innerHTML = `
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge">${escapeHtml(s.badge || 'Official Partner')}</span>
+            ${s.stars ? `<span class="sponsor-stars">${escapeHtml(s.stars)}</span>` : ''}
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <img class="sponsor-card__avatar" src="${escapeHtml(s.logo || 'images/sponsor-longcourt.svg')}" width="240" height="240" alt="${escapeHtml(s.name)} Crown Crest Logo" loading="lazy">
+          </div>
+          <h3 class="sponsor-card__name">${escapeHtml(s.name)}</h3>
+          <p class="sponsor-card__tag">${escapeHtml(s.tag || '')}</p>
+          <p class="sponsor-card__role">${escapeHtml(s.role || '')}</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-shine" href="${escapeHtml(s.website || '#')}" target="_blank" rel="noopener">Visit Website</a>
+          </div>
+        `;
+      }
+      return article;
+    });
+
+    if (window._updateSponsorsCards) {
+      window._updateSponsorsCards(newCards);
+    }
   }
 
   function showAdminPreviewBanner() {

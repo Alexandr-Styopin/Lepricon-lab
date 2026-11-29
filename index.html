@@ -7,7 +7,7 @@
 <title>Leprechaun Lab – Events &amp; Production in Ireland</title>
 <meta name="description" content="Leprechaun Lab organises music events and provides DJ sets, sound, lighting and technical production in Ireland. Partner with us as a sponsor, artist or venue.">
 <link rel="stylesheet" href="css/style.css?v=21">
-<link rel="stylesheet" href="css/extras.css?v=25">
+<link rel="stylesheet" href="css/extras.css?v=26">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
   <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-phones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></symbol>
 </svg>
 
 <header class="site-header">
@@ -301,38 +302,130 @@
       <p class="sponsors-sub">Trusted venues and brands collaborating with Leprechaun Lab to deliver exceptional event experiences.</p>
     </div>
 
-    <div class="sponsors-grid">
-      <article class="sponsor-card">
-        <div class="sponsor-card__badge-row">
-          <span class="sponsor-badge">Official Venue Partner</span>
-          <span class="sponsor-stars">★★★★ 4-Star Boutique Hotel</span>
-        </div>
-        
-        <div class="sponsor-card__body">
-          <div class="sponsor-card__logo-wrap">
-            <a href="https://www.longcourthousehotel.ie/" target="_blank" rel="noopener" class="sponsor-card__logo-link" aria-label="Longcourt House Hotel website">
-              <img class="sponsor-card__logo" src="images/sponsor-longcourt.svg" width="220" height="220" alt="Longcourt House Hotel Crest Logo" loading="lazy">
-            </a>
-          </div>
-
-          <div class="sponsor-card__info">
-            <div class="sponsor-card__meta">
-              <span class="sponsor-location">
-                <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-                Newcastle West, Co. Limerick, Ireland
-              </span>
-            </div>
-            <h3 class="sponsor-card__title">Longcourt House Hotel</h3>
-            <p class="sponsor-card__desc">A premier 4-star boutique hotel set in Newcastle West, County Limerick. As an official venue partner of Leprechaun Lab, Longcourt House Hotel collaborates on curated electronic music nights, bespoke private celebrations, corporate events, and luxury wedding productions — combining refined Irish hospitality with world-class sound and lighting production.</p>
-            
-            <div class="sponsor-card__actions">
-              <a class="btn btn-shine btn-sm" href="https://www.longcourthousehotel.ie/" target="_blank" rel="noopener">Visit Hotel Website</a>
-              <a class="btn btn-outline btn-sm" href="#contact">Partner With Us</a>
-            </div>
-          </div>
-        </div>
-      </article>
+    <!-- Carousel Controls for Sponsors -->
+    <div class="sponsors-nav carousel-nav" aria-label="Sponsors carousel controls">
+      <button type="button" class="carousel-btn" id="prevSponsors" aria-label="Previous sponsors" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="carousel-counter" id="sponsorsCounter" aria-live="polite">1 / 2</span>
+      <button type="button" class="carousel-btn" id="nextSponsors" aria-label="Next sponsors">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
     </div>
+
+    <div class="sponsors-carousel" id="sponsorsCarousel">
+      <div class="sponsors-slider" id="sponsorsSlider">
+        <!-- Card 1: Official Sponsor - Longcourt House Hotel -->
+        <article class="sponsor-card">
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge">Official Partner</span>
+            <span class="sponsor-stars">★★★★ Hotel</span>
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <img class="sponsor-card__avatar" src="images/sponsor-longcourt.svg" width="240" height="240" alt="Longcourt House Hotel Crown Crest Logo" loading="lazy">
+          </div>
+          <h3 class="sponsor-card__name">Longcourt House Hotel</h3>
+          <p class="sponsor-card__tag">Newcastle West, Co. Limerick</p>
+          <p class="sponsor-card__role">4-Star Boutique Hotel &amp; Venue Partner</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-shine" href="https://www.longcourthousehotel.ie/" target="_blank" rel="noopener">Visit Website</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Placeholder Slot -->
+        <article class="sponsor-card sponsor-card--placeholder">
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
+            </div>
+          </div>
+          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
+          <p class="sponsor-card__tag">Support a cultural project</p>
+          <p class="sponsor-card__role">Join as an official brand or venue partner</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
+          </div>
+        </article>
+
+        <!-- Card 3: Placeholder Slot -->
+        <article class="sponsor-card sponsor-card--placeholder">
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
+            </div>
+          </div>
+          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
+          <p class="sponsor-card__tag">Support a cultural project</p>
+          <p class="sponsor-card__role">Stage, sound, media and creative collaborations</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
+          </div>
+        </article>
+
+        <!-- Card 4: Placeholder Slot -->
+        <article class="sponsor-card sponsor-card--placeholder">
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
+            </div>
+          </div>
+          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
+          <p class="sponsor-card__tag">Support a cultural project</p>
+          <p class="sponsor-card__role">Connect your brand with electronic music audiences</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
+          </div>
+        </article>
+
+        <!-- Card 5: Placeholder Slot -->
+        <article class="sponsor-card sponsor-card--placeholder">
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
+            </div>
+          </div>
+          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
+          <p class="sponsor-card__tag">Support a cultural project</p>
+          <p class="sponsor-card__role">Bespoke events, activations &amp; hospitality</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
+          </div>
+        </article>
+
+        <!-- Card 6: Placeholder Slot -->
+        <article class="sponsor-card sponsor-card--placeholder">
+          <div class="sponsor-card__badge-row">
+            <span class="sponsor-badge sponsor-badge--slot">Available Spot</span>
+          </div>
+          <div class="sponsor-card__avatar-wrap">
+            <div class="sponsor-card__avatar-placeholder" aria-hidden="true">
+              <svg class="ico" aria-hidden="true"><use href="#i-crown"/></svg>
+            </div>
+          </div>
+          <h3 class="sponsor-card__name">Become Our Sponsor</h3>
+          <p class="sponsor-card__tag">Support a cultural project</p>
+          <p class="sponsor-card__role">Get in touch to explore sponsorship tiers</p>
+          <div class="sponsor-card__actions">
+            <a class="btn btn-sm btn-outline" href="#contact">Partner With Us</a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Carousel Dots for Sponsors -->
+    <div class="carousel-dots sponsors-dots" id="sponsorsDots" aria-label="Sponsors slide navigation"></div>
   </section>
 
   <section id="dj" class="panel panel--wide">
@@ -722,7 +815,7 @@
     });
   })();
 
-  // Artist Community Carousel for Mobile (2 cards per slide on mobile, 3x3 grid on desktop/tablet)
+  // Artist Community Carousel (3 cards visible on desktop/tablet, 2 on mobile)
   (function initCommunityCarousel() {
     const slider = document.getElementById('communitySlider');
     const prevBtn = document.getElementById('prevCommunity');
@@ -733,9 +826,15 @@
 
     let cards = Array.from(slider.querySelectorAll('.artist-card'));
     let currentSlide = 0;
-    const perPage = 2;
-    let totalSlides = Math.ceil(cards.length / perPage);
-    let isMobile = false;
+    let currentMode = '';
+    let totalSlides = 1;
+
+    function getMode() {
+      const w = window.innerWidth;
+      if (w < 768) return 'mobile';
+      if (w < 1024) return 'tablet';
+      return 'desktop';
+    }
 
     function renderDots() {
       if (!dotsContainer) return;
@@ -767,34 +866,33 @@
       });
     }
 
-    function checkLayout() {
-      const mobile = window.innerWidth < 768;
-      if (mobile === isMobile && slider.children.length > 0) return;
-      isMobile = mobile;
+    function buildSlides() {
+      const mode = getMode();
+      currentMode = mode;
+      // Exactly 3 cards visible on desktop and tablet
+      let perPage = 3;
+      if (mode === 'mobile') perPage = 2;
+
+      totalSlides = Math.ceil(cards.length / perPage);
+      if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
 
       slider.innerHTML = '';
       slider.style.transform = '';
 
-      if (isMobile) {
-        totalSlides = Math.ceil(cards.length / perPage);
-        if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
-        for (let i = 0; i < totalSlides; i++) {
-          const slide = document.createElement('div');
-          slide.className = 'community-slide';
-          slide.setAttribute('data-slide', i + 1);
-          const slice = cards.slice(i * perPage, (i + 1) * perPage);
-          if (slice.length === 1) {
-            slide.classList.add('community-slide--single');
-          }
-          slice.forEach(card => slide.appendChild(card));
-          slider.appendChild(slide);
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.createElement('div');
+        slide.className = 'community-slide';
+        slide.setAttribute('data-slide', i + 1);
+        const slice = cards.slice(i * perPage, (i + 1) * perPage);
+        if (slice.length === 1) {
+          slide.classList.add('community-slide--single');
         }
-        renderDots();
-        goToSlide(currentSlide);
-      } else {
-        // Desktop & Tablet: all cards inside slider directly in 3-column grid
-        cards.forEach(card => slider.appendChild(card));
+        slice.forEach(card => slide.appendChild(card));
+        slider.appendChild(slide);
       }
+
+      renderDots();
+      goToSlide(currentSlide);
     }
 
     prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
@@ -805,7 +903,6 @@
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
     slider.addEventListener('touchend', e => {
-      if (!isMobile) return;
       const diff = touchStartX - e.changedTouches[0].screenX;
       if (Math.abs(diff) > 40) {
         if (diff > 0) goToSlide(currentSlide + 1);
@@ -817,10 +914,9 @@
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        const mobile = window.innerWidth < 768;
-        if (mobile !== isMobile) {
-          checkLayout();
-        } else if (isMobile) {
+        if (getMode() !== currentMode) {
+          buildSlides();
+        } else {
           slider.style.transition = 'none';
           slider.style.transform = `translateX(-${currentSlide * 100}%)`;
           setTimeout(() => { slider.style.transition = ''; }, 50);
@@ -828,16 +924,132 @@
       }, 100);
     });
 
-    checkLayout();
+    buildSlides();
 
     window._updateCommunityCards = function(newCards) {
       cards = newCards;
       currentSlide = 0;
-      isMobile = !isMobile; // force rebuild
-      checkLayout();
+      buildSlides();
+    };
+  })();
+
+  // Partners & Sponsors Carousel (3 cards visible on desktop/tablet, 2 on mobile)
+  (function initSponsorsCarousel() {
+    const slider = document.getElementById('sponsorsSlider');
+    const prevBtn = document.getElementById('prevSponsors');
+    const nextBtn = document.getElementById('nextSponsors');
+    const counter = document.getElementById('sponsorsCounter');
+    const dotsContainer = document.getElementById('sponsorsDots');
+    if (!slider || !prevBtn || !nextBtn) return;
+
+    let cards = Array.from(slider.querySelectorAll('.sponsor-card'));
+    let currentSlide = 0;
+    let currentMode = '';
+    let totalSlides = 1;
+
+    function getMode() {
+      const w = window.innerWidth;
+      if (w < 768) return 'mobile';
+      if (w < 1024) return 'tablet';
+      return 'desktop';
+    }
+
+    function renderDots() {
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'carousel-dot' + (i === currentSlide ? ' active' : '');
+        btn.setAttribute('data-slide-to', i);
+        btn.setAttribute('aria-label', `Sponsors page ${i + 1}`);
+        if (i === currentSlide) btn.setAttribute('aria-current', 'true');
+        btn.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(btn);
+      }
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+      currentSlide = index;
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+      if (counter) counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+      const dots = dotsContainer ? dotsContainer.querySelectorAll('.carousel-dot') : [];
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+        dot.setAttribute('aria-current', i === currentSlide ? 'true' : 'false');
+      });
+    }
+
+    function buildSlides() {
+      const mode = getMode();
+      currentMode = mode;
+      let perPage = 3;
+      if (mode === 'mobile') perPage = 2;
+
+      totalSlides = Math.ceil(cards.length / perPage);
+      if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+
+      slider.innerHTML = '';
+      slider.style.transform = '';
+
+      for (let i = 0; i < totalSlides; i++) {
+        const slide = document.createElement('div');
+        slide.className = 'sponsors-slide';
+        slide.setAttribute('data-slide', i + 1);
+        const slice = cards.slice(i * perPage, (i + 1) * perPage);
+        if (slice.length === 1) {
+          slide.classList.add('sponsors-slide--single');
+        }
+        slice.forEach(card => slide.appendChild(card));
+        slider.appendChild(slide);
+      }
+
+      renderDots();
+      goToSlide(currentSlide);
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    let touchStartX = 0;
+    slider.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    slider.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (getMode() !== currentMode) {
+          buildSlides();
+        } else {
+          slider.style.transition = 'none';
+          slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+          setTimeout(() => { slider.style.transition = ''; }, 50);
+        }
+      }, 100);
+    });
+
+    buildSlides();
+
+    window._updateSponsorsCards = function(newCards) {
+      cards = newCards;
+      currentSlide = 0;
+      buildSlides();
     };
   })();
 </script>
-<script src="js/site-data.js?v=2"></script>
+<script src="js/site-data.js?v=3"></script>
 </body>
 </html>

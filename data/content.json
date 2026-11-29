@@ -268,12 +268,62 @@
     {
       "id": "sponsor-1",
       "name": "Longcourt House Hotel",
-      "badge": "Official Venue Partner",
-      "stars": "★★★★ 4-Star Boutique Hotel",
-      "location": "Newcastle West, Co. Limerick, Ireland",
+      "badge": "Official Partner",
+      "stars": "★★★★ Hotel",
+      "tag": "Newcastle West, Co. Limerick",
+      "role": "4-Star Boutique Hotel & Venue Partner",
       "logo": "images/sponsor-longcourt.svg",
-      "description": "A premier 4-star boutique hotel set in Newcastle West, County Limerick. As an official venue partner of Leprechaun Lab, Longcourt House Hotel collaborates on curated electronic music nights, bespoke private celebrations, corporate events, and luxury wedding productions — combining refined Irish hospitality with world-class sound and lighting production.",
       "website": "https://www.longcourthousehotel.ie/"
+    },
+    {
+      "id": "sponsor-2",
+      "name": "Become Our Sponsor",
+      "badge": "Available Spot",
+      "tag": "Support a cultural project",
+      "role": "Join as an official brand or venue partner",
+      "isPlaceholder": true,
+      "ctaText": "Partner With Us",
+      "ctaUrl": "#contact"
+    },
+    {
+      "id": "sponsor-3",
+      "name": "Become Our Sponsor",
+      "badge": "Available Spot",
+      "tag": "Support a cultural project",
+      "role": "Stage, sound, media and creative collaborations",
+      "isPlaceholder": true,
+      "ctaText": "Partner With Us",
+      "ctaUrl": "#contact"
+    },
+    {
+      "id": "sponsor-4",
+      "name": "Become Our Sponsor",
+      "badge": "Available Spot",
+      "tag": "Support a cultural project",
+      "role": "Connect your brand with electronic music audiences",
+      "isPlaceholder": true,
+      "ctaText": "Partner With Us",
+      "ctaUrl": "#contact"
+    },
+    {
+      "id": "sponsor-5",
+      "name": "Become Our Sponsor",
+      "badge": "Available Spot",
+      "tag": "Support a cultural project",
+      "role": "Bespoke events, activations & hospitality",
+      "isPlaceholder": true,
+      "ctaText": "Partner With Us",
+      "ctaUrl": "#contact"
+    },
+    {
+      "id": "sponsor-6",
+      "name": "Become Our Sponsor",
+      "badge": "Available Spot",
+      "tag": "Support a cultural project",
+      "role": "Get in touch to explore sponsorship tiers",
+      "isPlaceholder": true,
+      "ctaText": "Partner With Us",
+      "ctaUrl": "#contact"
     }
   ]
 }
