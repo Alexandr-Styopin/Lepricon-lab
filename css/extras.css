@@ -725,34 +725,47 @@ main h2:not(.sr-only) {
 }
 .footer-dev {
   margin: 0;
-  color: #7a766e;
-  font-size: .84rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .55rem;
+  gap: .65rem;
   flex-wrap: wrap;
+  line-height: 1;
 }
 .footer-dev span {
   color: #8c887e;
+  font-size: .84rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
 }
 .footer-dev__link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #8e8a80;
+  color: #8c887e;
   text-decoration: none;
-  transition: color .2s ease, transform .2s ease;
   line-height: 1;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  transition: color .2s ease, transform .2s ease;
 }
 .footer-dev__link:hover {
-  color: var(--gold);
+  color: #ffffff;
   transform: translateY(-1px);
 }
 .footer-dev__link .ico {
-  width: 1.05rem;
-  height: 1.05rem;
-  fill: currentColor;
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  fill: currentColor !important;
+  stroke: none !important;
+  filter: none !important;
 }
 .footer-admin {
   margin: 0;
@@ -1281,7 +1294,7 @@ details[open] > summary.btn-more::after {
 /* DJ Rabbit Founder Controls & Single Unified Panel */
 .founder-controls {
   margin-top: .85rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 1.25rem;
   flex-wrap: nowrap;
@@ -1290,11 +1303,12 @@ details[open] > summary.btn-more::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .45rem;
+  gap: .4rem;
   background: transparent;
   border: none;
+  margin: 0;
   padding: 0;
-  height: 2rem;
+  height: 24px;
   cursor: pointer;
   color: #f3c34c;
   font-size: .95rem;
@@ -1312,9 +1326,10 @@ details[open] > summary.btn-more::after {
 .founder-btn .arrow {
   display: inline-block;
   color: #f3c34c;
-  font-size: .95rem;
+  font-size: .85rem;
   line-height: 1;
   transition: transform .25s ease, color .2s ease;
+  transform-origin: center;
 }
 .founder-btn.is-active {
   color: #ffffff;
@@ -1327,36 +1342,38 @@ details[open] > summary.btn-more::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin: 0;
   padding: 0;
-  height: 2rem;
-  width: 2rem;
+  height: 24px;
+  width: 24px;
   border: none;
   background: transparent;
   color: #f3c34c;
   text-decoration: none;
   line-height: 1;
   vertical-align: middle;
-  transition: transform .2s ease, filter .2s ease, color .2s ease;
+  transition: transform .2s ease, color .2s ease;
 }
 .founder-social .ico {
   display: block;
-  width: 1.45rem;
-  height: 1.45rem;
-  stroke: #f3c34c;
-  fill: none;
-  stroke-width: 1.6;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
-  transition: stroke .2s ease, filter .2s ease, transform .2s ease;
+  width: 20px;
+  height: 20px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  fill: #f3c34c !important;
+  stroke: none !important;
+  filter: none !important;
+  transition: fill .2s ease;
 }
 .founder-social:hover {
   background: transparent;
   border: none;
   box-shadow: none;
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-1px);
 }
 .founder-social:hover .ico {
-  stroke: #ffffff;
-  filter: drop-shadow(0 0 10px rgba(243, 195, 76, .8));
+  fill: #ffffff !important;
 }
 
 .founder-panel {
@@ -1650,12 +1667,9 @@ details[open] > summary.btn-more::after {
 .social .ico {
   width: 1.15rem;
   height: 1.15rem;
-  margin: 0;
-  fill: none;
-  stroke: #f3c34c;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  margin: 0 !important;
+  fill: #f3c34c;
+  stroke: none;
 }
 .social--muted {
   opacity: .4;
@@ -1792,6 +1806,10 @@ details[open] > summary.btn-more::after {
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.contacts a[href*="instagram"] .ico {
+  fill: #f3c34c !important;
+  stroke: none !important;
 }
 
 .contact-actions {
