@@ -383,14 +383,14 @@
         <h2>DJ Rabbit</h2>
         <p class="role-line">Founder · Art Director · Headliner</p>
 
-        <!-- Bio, The Setup & Instagram on the same line -->
+        <!-- Bio, DJ Setup & Instagram on the same line -->
         <div class="founder-controls">
           <button type="button" class="founder-btn" id="djTabBio" aria-expanded="false" aria-controls="djPanelBio">
             <span>Bio</span>
             <span class="arrow" aria-hidden="true">▾</span>
           </button>
           <button type="button" class="founder-btn" id="djTabSetup" aria-expanded="false" aria-controls="djPanelSetup">
-            <span>The Setup</span>
+            <span>DJ Setup</span>
             <span class="arrow" aria-hidden="true">▾</span>
           </button>
           <a class="founder-social" href="https://www.instagram.com/dj_rabbit/" target="_blank" rel="noopener" aria-label="DJ Rabbit on Instagram">
@@ -399,7 +399,7 @@
         </div>
 
         <!-- Single unified content panel below -->
-        <div class="founder-panel" id="djFounderPanel">
+        <div class="founder-panel" id="djFounderPanel" hidden>
           <div class="founder-panel__content" id="djPanelBio" hidden>
             <p>With over 20 years of experience behind the decks and in event production, DJ Rabbit sets the musical direction of Leprechaun Lab. From underground techno to corporate and private events, every open-format set is built around the audience, and his production background means music, sound and light are planned together.</p>
             <p>Based in Ireland, available nationwide for clubs, corporate parties, private celebrations and special events.</p>
@@ -1012,6 +1012,7 @@
           tabSetup.classList.remove('is-active');
           tabSetup.setAttribute('aria-expanded', 'false');
           panel.classList.add('is-open');
+          panel.hidden = false;
           panelBio.hidden = false;
           panelSetup.hidden = true;
         }
@@ -1025,6 +1026,7 @@
           tabBio.classList.remove('is-active');
           tabBio.setAttribute('aria-expanded', 'false');
           panel.classList.add('is-open');
+          panel.hidden = false;
           panelSetup.hidden = false;
           panelBio.hidden = true;
         }
@@ -1037,9 +1039,13 @@
       tabSetup.classList.remove('is-active');
       tabSetup.setAttribute('aria-expanded', 'false');
       panel.classList.remove('is-open');
+      panel.hidden = true;
       panelBio.hidden = true;
       panelSetup.hidden = true;
     }
+
+    // Ensure completely closed by default on initial page load
+    closeAll();
 
     tabBio.addEventListener('click', () => openTab('bio'));
     tabSetup.addEventListener('click', () => openTab('setup'));
